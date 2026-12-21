@@ -29,4 +29,4 @@ Coming soon (link added after deployment).
 
 ## Development
 
-Built with the help of AI-assisted development tools and deployed using Vercel. All names, prices, reviews, phone numbers and emails are fictional. Until real photos are added, the picture slots show illustrated stand-ins (see `images/README.txt`).
+Built with the help of AI-assisted development tools and deployed using Vercel. All names, prices, reviews, phone numbers and emails are fictional. Photos are AI-generated; the "before" images are digitally weathered copies of the "after" shots so each pair matches. Real photos dropped into `images/` replace them automatically (see `images/README.txt`).
