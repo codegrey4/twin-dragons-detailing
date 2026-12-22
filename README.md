@@ -23,7 +23,8 @@ Coming soon (link added after deployment).
 * Packages and special offers
 * Before/after sliders (drag, touch or keyboard)
 * Auto-sliding reviews carousel with arrows and swipe
-* Booking form that opens WhatsApp with the details filled in
+* Booking form that emails the request (or opens WhatsApp with the details filled in)
+* Count-up statistics that animate on scroll
 * Interactive map of 3 studio locations in Dubai
 * Scroll animations and a mobile menu
 

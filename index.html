@@ -134,10 +134,6 @@ body.lock{overflow:hidden}
 .hero h1{max-width:12ch}
 .hero .lead{color:#c9c7c2;max-width:30rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;padding-top:1.3rem;border-top:1px solid var(--line)}
-.stats b{display:block;font-family:var(--disp);font-size:2rem;font-weight:800;line-height:1;letter-spacing:.02em}
-.stats small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);font-weight:600}
-@media(min-width:960px){.hero-in{grid-template-columns:1fr auto;align-items:end;column-gap:3rem}.hero-in .txt{display:grid;gap:1.6rem}.stats{grid-template-columns:repeat(2,auto);border-top:0;border-left:1px solid var(--line);padding:0 0 0 2.2rem;gap:1.6rem 2.6rem}}
 .spin{display:none;position:absolute;top:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);width:96px;height:96px;z-index:2}
 .spin svg{width:100%;height:100%;animation:rot 22s linear infinite}
 .spin text{font-family:var(--sans);font-size:11.5px;letter-spacing:3.2px;font-weight:700;fill:var(--tx);text-transform:uppercase}
@@ -160,7 +156,9 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .story-grid{display:grid;gap:3rem}
 .story-txt p{color:#c9c7c2;max-width:34rem;margin-top:1.3rem}
 .story-txt h2{max-width:11ch}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--line);max-width:34rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--line);max-width:38rem}
+@media(min-width:600px){.facts{grid-template-columns:repeat(4,1fr)}}
+.facts b{font-variant-numeric:tabular-nums}
 .facts b{display:block;font-family:var(--disp);font-size:2.4rem;font-weight:800;line-height:1;color:var(--red)}
 .facts small{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600;line-height:1.3;display:block;margin-top:.35rem}
 .collage{position:relative;padding-bottom:22%;max-width:34rem;width:100%;margin-inline:auto}
@@ -362,7 +360,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Twin Dragons — home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
-      <span><b>Twin Dragons</b><small>Car / bike detailing</small></span>
+      <span><b>Twin Dragons</b><small>Ignite the finish</small></span>
     </a>
     <ul class="menu">
       <li id="mm">
@@ -416,12 +414,6 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
         <p class="lead">Paint correction, ceramic coating and full interior care for cars and motorcycles, finished by hand in three Dubai studios.</p>
         <div class="cta"><a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a><a class="btn btn-line" href="#services">See services &amp; prices</a></div>
       </div>
-      <div class="stats">
-        <div><b>4,200+</b><small>Vehicles detailed</small></div>
-        <div><b>9 yr</b><small>Coating warranty</small></div>
-        <div><b>3</b><small>Dubai studios</small></div>
-        <div><b>4.9★</b><small>Average rating</small></div>
-      </div>
     </div>
   </div>
 </section>
@@ -437,7 +429,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
         <h2 id="t-story">Built in an Al Quoz <em>garage.</em></h2>
         <p>Twin Dragons started in 2016 with one polisher, two friends and a shared obsession: one rode bikes, the other restored cars. Neither could find a detailer who treated a motorcycle tank with the same care as a supercar bonnet.</p>
         <p>Today we run three studios across Dubai. Every vehicle gets a proper inspection, paint-safe methods and honest advice, whether you need a weekend refresh or a nine-year ceramic finish.</p>
-        <div class="facts"><div><b>2016</b><small>Founded in Al Quoz</small></div><div><b>4,200+</b><small>Cars &amp; bikes detailed</small></div><div><b>9 yr</b><small>Longest coating warranty</small></div></div>
+        <div class="facts"><div><b data-count="4200" data-suf="+">4,200+</b><small>Cars &amp; bikes detailed</small></div><div><b data-count="9" data-suf=" yr">9 yr</b><small>Coating warranty</small></div><div><b data-count="3">3</b><small>Dubai studios</small></div><div><b data-count="4.9" data-dec="1" data-suf="★">4.9★</b><small>Average rating</small></div></div>
       </div>
       <div class="collage reveal" style="--d:.1s">
         <div class="ph a"><svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-foam" width="100%" height="100%"/></svg><img src="images/story-foam.jpg" alt="Thick snow foam covering a car during a pre-wash" onerror="this.remove()" loading="lazy"></div>
@@ -569,8 +561,10 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       </div>
       <label class="fld"><span>Preferred time</span><select name="time"><option>Morning (8–12)</option><option>Afternoon (12–4)</option><option>Evening (4–8)</option></select></label>
       <label class="fld"><span>Notes (optional)</span><textarea class="inp" name="notes" rows="3" placeholder="Make, model, colour, anything we should know"></textarea></label>
-      <button class="btn btn-red" type="submit">Send on WhatsApp <span class="arr">→</span></button>
-      <p class="note" id="fmsg" role="status">Demo form: this opens WhatsApp with your details filled in. Nothing is stored on this site.</p>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn btn-red" type="submit" id="fsend">Send booking request <span class="arr">→</span></button>
+      <button class="btn btn-line" type="button" id="fwa">Or send on WhatsApp</button>
+      <p class="note" id="fmsg" role="status">Demo form: your request is emailed to the studio inbox. Nothing is stored on this site.</p>
     </form>
   </div>
 </section>
@@ -610,7 +604,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 <footer>
   <div class="wrap">
     <div class="f-grid">
-      <div class="f-about"><a class="logo" href="#top" aria-label="Twin Dragons — back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>Twin Dragons</b><small>Car / bike detailing</small></span></a><p>Car and bike detailing, paint correction and ceramic protection across Dubai.</p></div>
+      <div class="f-about"><a class="logo" href="#top" aria-label="Twin Dragons — back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>Twin Dragons</b><small>Ignite the finish</small></span></a><p>Car and bike detailing, paint correction and ceramic protection across Dubai.</p></div>
       <div><h4>Explore</h4><ul><li><a href="#story">Our story</a></li><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#results">Results</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book a slot</a></li></ul></div>
       <div><h4>Services</h4><ul><li><a href="#services" data-filter="car">Car detailing</a></li><li><a href="#services" data-filter="bike">Bike detailing</a></li><li><a href="#services" data-filter="protection">Ceramic coating</a></li><li><a href="#services" data-filter="interior">Interior care</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+971501234500">050 123 4500</a></li><li><a href="mailto:hello@twindragons.example">hello@twindragons.example</a></li><li><a href="#visit">Al Quoz · Jumeirah · Marina</a></li><li><button type="button" data-legal="Privacy policy">Privacy policy</button></li><li><button type="button" data-legal="Terms of service">Terms of service</button></li><li><button type="button" data-legal="Cancellation policy">Cancellation policy</button></li></ul></div>
@@ -707,17 +701,34 @@ $$('[data-ba]').forEach(box=>{
   buildDots();render();restart();
 })();
 
-/* booking form -> WhatsApp */
+/* booking form: emails the request (FormSubmit) or opens WhatsApp */
 (()=>{
-  const f=$('#bookform'),d=$('#bdate'),sel=$('#svcsel');
+  const BOOKING_EMAIL='khadijashiraz454@gmail.com'; /* where requests are sent; change here */
+  const f=$('#bookform'),d=$('#bdate'),sel=$('#svcsel'),msgEl=$('#fmsg'),send=$('#fsend');
   const iso=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);d.min=iso;
   $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.pick;const o=[...sel.options].find(x=>x.text===v);if(o)sel.value=o.value||o.text}));
-  f.addEventListener('submit',e=>{e.preventDefault();
+  const v=n=>f.elements[n].value.trim();
+  const data=()=>({Name:v('name'),Phone:v('phone'),Vehicle:f.elements.veh.value,Service:v('service'),Studio:v('studio'),Date:v('date'),Time:v('time'),Notes:v('notes')||'-'});
+  const say=(t,bad)=>{msgEl.textContent=t;msgEl.style.color=bad?'#ff6b74':''};
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    if(v('_honey'))return;
     if(!f.checkValidity()){f.reportValidity();return}
-    const v=n=>f.elements[n].value.trim();
-    const msg=['Hi! I just used the Twin Dragons sample booking form (concept demo).','','Name: '+v('name'),'Phone: '+v('phone'),'Vehicle: '+f.elements.veh.value,'Service: '+v('service'),'Studio: '+v('studio'),'Date: '+v('date')+', '+v('time'),v('notes')?'Notes: '+v('notes'):''].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+    send.disabled=true;send.firstChild.textContent='Sending… ';say('Sending your request…');
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+BOOKING_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({...data(),_subject:'New booking request: Twin Dragons (sample site)',_template:'table',_captcha:'false'})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.success==='false')throw new Error(j.message||'failed');
+      say('Thanks! Your request was sent to the studio. We will confirm your slot shortly.');f.reset();d.min=iso;
+    }catch(err){say('Sorry, that did not send. Please try again, or use the WhatsApp button.',true)}
+    send.disabled=false;send.firstChild.textContent='Send booking request ';
+  });
+  $('#fwa').addEventListener('click',()=>{
+    if(!f.checkValidity()){f.reportValidity();return}
+    const x=data();
+    const msg=['Hi! I just used the Twin Dragons sample booking form (concept demo).','','Name: '+x.Name,'Phone: '+x.Phone,'Vehicle: '+x.Vehicle,'Service: '+x.Service,'Studio: '+x.Studio,'Date: '+x.Date+', '+x.Time,x.Notes!=='-'?'Notes: '+x.Notes:''].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
     window.open('https://wa.me/971504753239?text='+encodeURIComponent(msg),'_blank','noopener');
-    $('#fmsg').textContent='Opening WhatsApp with your details. If nothing opened, allow pop-ups and try again.';
+    say('Opening WhatsApp with your details. If nothing opened, allow pop-ups and try again.');
   });
 })();
 
@@ -750,6 +761,19 @@ $$('[data-ba]').forEach(box=>{
 /* footer: year + legal dialog */
 $('#yr').textContent=new Date().getFullYear();
 (()=>{const dg=$('#legal');$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>{$('#lg-t').textContent=b.dataset.legal;dg.showModal()}));$('#lg-x').onclick=()=>dg.close();dg.addEventListener('click',e=>{if(e.target===dg)dg.close()})})();
+
+/* count-up numbers (story section) */
+(()=>{
+  const els=$$('[data-count]'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fmt=(n,d)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const text=(el,n)=>el.textContent=fmt(n,+(el.dataset.dec||0))+(el.dataset.suf||'');
+  const run=el=>{const t=+el.dataset.count;if(reduced){text(el,t);return}
+    const dur=1900,t0=performance.now();
+    const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);text(el,t*e);if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step)};
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);o.unobserve(e.target)}}),{threshold:.6});
+  els.forEach(el=>{text(el,0);o.observe(el)});
+})();
 
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
