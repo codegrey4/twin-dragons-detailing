@@ -140,12 +140,6 @@ body.lock{overflow:hidden}
 .spin .hub{position:absolute;inset:0;display:grid;place-items:center}
 .spin .hub svg{width:34px;height:34px;animation:none}
 @keyframes rot{to{transform:rotate(360deg)}}
-/* ticker */
-.ticker{border-block:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:#0e1013}
-.tk{display:flex;width:max-content;animation:tk 38s linear infinite}
-.tk span{font-family:var(--disp);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;letter-spacing:.06em;padding-inline:1.6rem;display:flex;align-items:center;gap:3.2rem;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(242,239,234,.5)}
-.tk span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
-@keyframes tk{to{transform:translateX(-50%)}}
 body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(min-width:700px){.spin{display:block}}
 @media(max-width:959px){.hero-in{padding-top:11rem}}
@@ -417,10 +411,6 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     </div>
   </div>
 </section>
-<div class="ticker" aria-hidden="true"><div class="tk">
-  <span>Paint correction</span><span>Ceramic coating</span><span>Bike detailing</span><span>Interior care</span><span>Paint protection film</span><span>Wheel &amp; caliper</span>
-  <span>Paint correction</span><span>Ceramic coating</span><span>Bike detailing</span><span>Interior care</span><span>Paint protection film</span><span>Wheel &amp; caliper</span>
-</div></div>
 <section id="story" aria-labelledby="t-story">
   <div class="wrap">
     <div class="story-grid">
@@ -537,13 +527,13 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     <div class="book-txt reveal">
       <div class="eyebrow label">Book a slot</div>
       <h2 id="t-book">Reserve <em>your day.</em></h2>
-      <p class="lead">Tell us about your car or bike and when suits you. We'll confirm the slot and a firm price on WhatsApp.</p>
+      <p class="lead">Tell us about your car or bike and when suits you. We will confirm your slot and a firm price by phone.</p>
       <ul class="perks"><li>Free 15-minute inspection with every booking</li><li>Pickup and drop-off within 5 km of any studio</li><li>Quote confirmed before any work begins</li><li>Pay after you've checked the finish</li></ul>
     </div>
     <form class="form reveal" id="bookform" style="--d:.1s" novalidate>
       <div class="f2">
         <label class="fld"><span>Your name</span><input class="inp" name="name" type="text" autocomplete="name" required placeholder="e.g. Omar K."></label>
-        <label class="fld"><span>WhatsApp number</span><input class="inp" name="phone" type="tel" autocomplete="tel" required placeholder="050 123 4567"></label>
+        <label class="fld"><span>Phone number</span><input class="inp" name="phone" type="tel" autocomplete="tel" required placeholder="050 123 4567"></label>
       </div>
       <fieldset class="fld"><legend>Vehicle</legend><div class="seg"><label><input type="radio" name="veh" value="Sedan" checked><span>Sedan</span></label><label><input type="radio" name="veh" value="SUV"><span>SUV</span></label><label><input type="radio" name="veh" value="Bike"><span>Bike</span></label></div></fieldset>
       <label class="fld"><span>Service</span><select name="service" id="svcsel" required>
@@ -563,7 +553,6 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <label class="fld"><span>Notes (optional)</span><textarea class="inp" name="notes" rows="3" placeholder="Make, model, colour, anything we should know"></textarea></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="btn btn-red" type="submit" id="fsend">Send booking request <span class="arr">→</span></button>
-      <button class="btn btn-line" type="button" id="fwa">Or send on WhatsApp</button>
       <p class="note" id="fmsg" role="status">Demo form: your request is emailed to the studio inbox. Nothing is stored on this site.</p>
     </form>
   </div>
@@ -701,7 +690,7 @@ $$('[data-ba]').forEach(box=>{
   buildDots();render();restart();
 })();
 
-/* booking form: emails the request (FormSubmit) or opens WhatsApp */
+/* booking form: emails the request (FormSubmit) */
 (()=>{
   const BOOKING_EMAIL='khadijashiraz454@gmail.com'; /* where requests are sent; change here */
   const f=$('#bookform'),d=$('#bdate'),sel=$('#svcsel'),msgEl=$('#fmsg'),send=$('#fsend');
@@ -720,15 +709,8 @@ $$('[data-ba]').forEach(box=>{
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success==='false')throw new Error(j.message||'failed');
       say('Thanks! Your request was sent to the studio. We will confirm your slot shortly.');f.reset();d.min=iso;
-    }catch(err){say('Sorry, that did not send. Please try again, or use the WhatsApp button.',true)}
+    }catch(err){say('Sorry, that did not send. Please try again in a moment.',true)}
     send.disabled=false;send.firstChild.textContent='Send booking request ';
-  });
-  $('#fwa').addEventListener('click',()=>{
-    if(!f.checkValidity()){f.reportValidity();return}
-    const x=data();
-    const msg=['Hi! I just used the Twin Dragons sample booking form (concept demo).','','Name: '+x.Name,'Phone: '+x.Phone,'Vehicle: '+x.Vehicle,'Service: '+x.Service,'Studio: '+x.Studio,'Date: '+x.Date+', '+x.Time,x.Notes!=='-'?'Notes: '+x.Notes:''].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
-    window.open('https://wa.me/971504753239?text='+encodeURIComponent(msg),'_blank','noopener');
-    say('Opening WhatsApp with your details. If nothing opened, allow pop-ups and try again.');
   });
 })();
 

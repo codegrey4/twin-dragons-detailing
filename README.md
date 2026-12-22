@@ -4,7 +4,7 @@ A concept website for a fictional car and bike detailing studio in Dubai, UAE. B
 
 ## Live Website
 
-Coming soon (link added after deployment).
+https://twin-dragons-detailing.vercel.app/
 
 ## Built With
 
@@ -23,7 +23,7 @@ Coming soon (link added after deployment).
 * Packages and special offers
 * Before/after sliders (drag, touch or keyboard)
 * Auto-sliding reviews carousel with arrows and swipe
-* Booking form that emails the request (or opens WhatsApp with the details filled in)
+* Booking form that emails the request
 * Count-up statistics that animate on scroll
 * Interactive map of 3 studio locations in Dubai
 * Scroll animations and a mobile menu
