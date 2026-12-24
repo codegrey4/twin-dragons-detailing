@@ -765,7 +765,7 @@ $$('[data-ba]').forEach(box=>{
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success==='false')throw new Error(j.message||'failed');
       say('Thanks! Your request was sent to the studio. We will confirm your slot shortly.');f.reset();d.min=iso;
-    }catch(err){say('Sorry, that did not send. Please try again in a moment.',true)}
+    }catch(err){console.error('Booking form:',err);say('Sorry, that did not send ('+(err.message||'network error')+'). Please try again in a moment.',true)}
     send.disabled=false;send.firstChild.textContent='Send booking request ';
   });
 })();
