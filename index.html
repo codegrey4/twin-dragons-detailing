@@ -144,8 +144,31 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 @media(min-width:700px){.spin{display:block}}
 @media(max-width:959px){.hero-in{padding-top:11rem}}
 
-.hero-frame .ph>img{object-position:72% 50%}
+.hero-frame .ph>img{object-position:86% 50%}
 @media(min-width:960px){.hero-frame .ph>img{object-position:50% 50%}}
+
+/* hero restyle: red headline, neon light bars */
+.hero h1{max-width:12ch}
+.hero h1 em{color:var(--red);text-shadow:0 0 38px rgba(228,32,44,.45)}
+.hero-frame::after{background:linear-gradient(0deg,rgba(7,8,9,.94) 0%,rgba(40,6,9,.55) 40%,rgba(7,8,9,0) 72%),linear-gradient(90deg,rgba(7,8,9,.82),rgba(7,8,9,.25) 55%,transparent 80%)}
+.hero-frame::before{content:"";position:absolute;z-index:1;left:clamp(.9rem,2.6vw,2rem);top:12%;height:34%;width:3px;border-radius:3px;background:#fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),0 0 40px 6px rgba(228,32,44,.35);pointer-events:none}
+.hero-in{position:relative;z-index:2}
+/* makes strip */
+.makes{padding:1.6rem 0 1.8rem;border-block:1px solid var(--line);overflow:hidden}
+.makes-lab{text-align:center;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:1rem}
+.makes-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.makes-track{display:flex;width:max-content;animation:mk 48s linear infinite}
+.makes-track span{font-family:var(--disp);font-weight:700;font-size:clamp(1.3rem,3.4vw,1.9rem);letter-spacing:.06em;text-transform:uppercase;color:#6c6f76;white-space:nowrap;padding-inline:clamp(1.4rem,3vw,2.6rem);position:relative;transition:color .3s}
+.makes-track span::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--red);transform:translateY(-50%)}
+.makes-track span:hover{color:var(--tx)}
+@keyframes mk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.makes-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.makes-track span[aria-hidden]{display:none}}
+/* nav call button */
+.nav-r .btn.call{display:none;gap:.55rem}
+.nav-r .btn.call svg{width:15px;height:15px}
+@media(min-width:1180px){.nav-r .btn.call{display:inline-flex}}
+.drawer .dcta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.drawer .dcta .btn{margin-top:0}
 /* story */
 .story-grid{display:grid;gap:3rem}
 .story-txt p{color:#c9c7c2;max-width:34rem;margin-top:1.3rem}
@@ -195,6 +218,19 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 @media(min-width:960px){.row{grid-template-columns:minmax(0,1fr) 110px 390px;align-items:center;padding:1.6rem 1.4rem 1.6rem 1.6rem}}
 .svc-foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:2rem}
 .svc-foot p{color:var(--mu);max-width:34rem;font-size:.95rem}
+
+/* promise band */
+#promise{background:radial-gradient(120% 90% at 85% 100%,rgba(228,32,44,.22),transparent 60%),#0b0c0e;border-top:1px solid var(--line)}
+.prom-grid{display:grid;gap:2.4rem}
+.prom-txt h2{max-width:14ch}
+.prom-cards{display:grid;gap:2.2rem;list-style:none;padding:0}
+.slant{aspect-ratio:4/3;overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);background:#15171a}
+.slant img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.prom-cards li:hover .slant img{transform:scale(1.06)}
+.prom-cards p{margin-top:1rem;color:var(--mu);font-size:.94rem;max-width:17rem;line-height:1.5}
+.prom-cards p b{display:block;color:var(--tx);font-family:var(--disp);font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.15rem}
+@media(min-width:760px){.prom-cards{grid-template-columns:repeat(3,1fr);gap:2rem}}
+@media(min-width:1100px){.prom-grid{grid-template-columns:1.1fr 2fr;align-items:end;gap:3rem}}
 /* packages */
 .pk-grid{display:grid;gap:1rem}
 .pk{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:1.1rem;transition:transform .45s var(--ease),border-color .3s}
@@ -331,6 +367,9 @@ dialog{margin:auto;max-width:min(30rem,calc(100vw - 2rem));background:var(--sf);
 dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog h3{font-size:2.2rem;margin-bottom:.8rem}
 dialog p{color:var(--mu);margin-bottom:1.4rem}
+
+#book{position:relative;isolation:isolate}
+#book::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,12,14,.9),rgba(11,12,14,.72) 50%,rgba(11,12,14,.94)),url(images/neon.jpg) center/cover no-repeat}
 </style>
 </head>
 <body>
@@ -357,6 +396,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <span><b>Twin Dragons</b><small>Ignite the finish</small></span>
     </a>
     <ul class="menu">
+      <li><a href="#story" data-spy="story">About</a></li>
       <li id="mm">
         <button type="button" aria-expanded="false" aria-controls="mega" data-spy="services">Services <svg class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button>
         <div class="mega" id="mega"><div class="mega-in">
@@ -372,6 +412,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <li><a href="#visit" data-spy="visit">Visit</a></li>
     </ul>
     <div class="nav-r">
+      <a class="btn btn-line call" href="tel:+971501234500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
       <a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
     </div>
@@ -379,24 +420,25 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 </header>
 
 <nav class="drawer" id="drawer" aria-label="Mobile menu">
-  <button class="dl" type="button" aria-expanded="false" aria-controls="dsub" style="--i:0">Services <span class="pl">+</span></button>
+  <a class="dl" href="#story" style="--i:0">About</a>
+  <button class="dl" type="button" aria-expanded="false" aria-controls="dsub" style="--i:1">Services <span class="pl">+</span></button>
   <div class="sub" id="dsub"><div>
     <a href="#services" data-filter="car">Car detailing</a>
     <a href="#services" data-filter="bike">Bike detailing</a>
     <a href="#services" data-filter="protection">Ceramic coating</a>
     <a href="#services" data-filter="interior">Interior care</a>
   </div></div>
-  <a class="dl" href="#packages" style="--i:1">Packages</a>
-  <a class="dl" href="#results" style="--i:2">Results</a>
-  <a class="dl" href="#reviews" style="--i:3">Reviews</a>
-  <a class="dl" href="#visit" style="--i:4">Visit</a>
-  <a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a>
+  <a class="dl" href="#packages" style="--i:2">Packages</a>
+  <a class="dl" href="#results" style="--i:3">Results</a>
+  <a class="dl" href="#reviews" style="--i:4">Reviews</a>
+  <a class="dl" href="#visit" style="--i:5">Visit</a>
+  <div class="dcta"><a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a><a class="btn btn-line" href="tel:+971501234500">Call now</a></div>
 </nav>
 
 <main id="top">
 <section class="hero" aria-label="Welcome">
   <div class="hero-frame">
-    <div class="ph"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-hero" width="100%" height="100%"/></svg><img src="images/hero.jpg" alt="A black car in a dark detailing studio with red accent lighting" onerror="this.remove()"></div>
+    <div class="ph"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-hero" width="100%" height="100%"/></svg><img src="images/hero.jpg" alt="A glossy red sports car with white stripes in a dark detailing studio" onerror="this.remove()"></div>
     <div class="spin" aria-hidden="true">
       <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ" textLength="238" lengthAdjust="spacing">Car · Bike · Ceramic · Care · </textPath></text></svg>
       <div class="hub"><svg viewBox="0 0 64 64"><use href="#mark"/></svg></div>
@@ -411,11 +453,12 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     </div>
   </div>
 </section>
+<section class="makes" aria-label="Makes we detail"><div class="makes-lab">We detail every make</div><div class="makes-view"><div class="makes-track"><span>Lamborghini</span><span>Mercedes-Benz</span><span>BMW</span><span>Aston Martin</span><span>Bentley</span><span>Rolls-Royce</span><span>Maserati</span><span>Porsche</span><span>Ferrari</span><span>Range Rover</span><span>Tesla</span><span>Ducati</span><span>Harley-Davidson</span><span>Kawasaki</span><span aria-hidden="true">Lamborghini</span><span aria-hidden="true">Mercedes-Benz</span><span aria-hidden="true">BMW</span><span aria-hidden="true">Aston Martin</span><span aria-hidden="true">Bentley</span><span aria-hidden="true">Rolls-Royce</span><span aria-hidden="true">Maserati</span><span aria-hidden="true">Porsche</span><span aria-hidden="true">Ferrari</span><span aria-hidden="true">Range Rover</span><span aria-hidden="true">Tesla</span><span aria-hidden="true">Ducati</span><span aria-hidden="true">Harley-Davidson</span><span aria-hidden="true">Kawasaki</span></div></div></section>
 <section id="story" aria-labelledby="t-story">
   <div class="wrap">
     <div class="story-grid">
       <div class="story-txt reveal">
-        <div class="eyebrow label">Our story</div>
+        <div class="eyebrow label">About us</div>
         <h2 id="t-story">Built in an Al Quoz <em>garage.</em></h2>
         <p>Twin Dragons started in 2016 with one polisher, two friends and a shared obsession: one rode bikes, the other restored cars. Neither could find a detailer who treated a motorcycle tank with the same care as a supercar bonnet.</p>
         <p>Today we run three studios across Dubai. Every vehicle gets a proper inspection, paint-safe methods and honest advice, whether you need a weekend refresh or a nine-year ceramic finish.</p>
@@ -435,6 +478,19 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
   </div>
 </section>
 
+<section id="promise" aria-labelledby="t-prom">
+  <div class="wrap prom-grid">
+    <div class="prom-txt reveal">
+      <div class="eyebrow label">Our promise</div>
+      <h2 id="t-prom">Premium quality, <em>guaranteed results.</em></h2>
+    </div>
+    <ul class="prom-cards">
+      <li class="reveal"><div class="slant"><img src="images/ba-1-after.jpg" alt="Deep gloss on a corrected black car door" loading="lazy" onerror="this.remove()"></div><p><b>9-year warranty</b>on every ceramic coating package we apply.</p></li>
+      <li class="reveal"><div class="slant"><img src="images/ba-2-after.jpg" alt="A freshly detailed alloy wheel" loading="lazy" onerror="this.remove()"></div><p><b>Proof, not promises</b>paint depth is measured before and after every correction.</p></li>
+      <li class="reveal"><div class="slant"><img src="images/ba-4-after.jpg" alt="A polished motorcycle fuel tank" loading="lazy" onerror="this.remove()"></div><p><b>Fixed quotes</b>you pay for the agreed work only, with no surprise charges.</p></li>
+    </ul>
+  </div>
+</section>
 <section id="services" aria-labelledby="t-services">
   <div class="wrap">
     <div class="sec-head reveal">

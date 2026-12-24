@@ -25,6 +25,7 @@ https://twin-dragons-detailing.vercel.app/
 * Auto-sliding reviews carousel with arrows and swipe
 * Booking form that emails the request
 * Count-up statistics that animate on scroll
+* Makes strip, "promise" cards and a Call now button, inspired by reference sites
 * Interactive map of 3 studio locations in Dubai
 * Scroll animations and a mobile menu
 
