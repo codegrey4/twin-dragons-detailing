@@ -748,7 +748,7 @@ $$('[data-ba]').forEach(box=>{
 
 /* booking form: emails the request (FormSubmit) */
 (()=>{
-  const BOOKING_EMAIL='khadijashiraz454@gmail.com'; /* where requests are sent; change here */
+  const BOOKING_ID='810849f8e32050792908576f0804ad63'; /* FormSubmit alias for the studio inbox */
   const f=$('#bookform'),d=$('#bdate'),sel=$('#svcsel'),msgEl=$('#fmsg'),send=$('#fsend');
   const iso=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);d.min=iso;
   $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.pick;const o=[...sel.options].find(x=>x.text===v);if(o)sel.value=o.value||o.text}));
@@ -760,7 +760,7 @@ $$('[data-ba]').forEach(box=>{
     if(!f.checkValidity()){f.reportValidity();return}
     send.disabled=true;send.firstChild.textContent='Sending… ';say('Sending your request…');
     try{
-      const r=await fetch('https://formsubmit.co/ajax/'+BOOKING_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      const r=await fetch('https://formsubmit.co/ajax/'+BOOKING_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({...data(),_subject:'New booking request: Twin Dragons (sample site)',_template:'table',_captcha:'false'})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success==='false')throw new Error(j.message||'failed');
