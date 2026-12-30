@@ -336,7 +336,7 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .fld>span,.fld legend{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mu)}
 fieldset.fld{border:0;min-width:0}
 .inp,.fld select,.fld input[type=date]{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.85rem 1rem;color:var(--tx);transition:border-color .25s;color-scheme:dark}
-.in:focus,.fld select:focus,.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--red)}
+.inp:focus,.fld select:focus,.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--red)}
 textarea.inp{resize:vertical;min-height:90px}
 .seg{display:flex;gap:.5rem;flex-wrap:wrap}
 .seg label{flex:1;min-width:84px;cursor:pointer}
@@ -404,6 +404,54 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 #book::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:url(images/logo.jpg) center/contain no-repeat;mix-blend-mode:screen;opacity:.32;width:min(125vw,620px);aspect-ratio:1;left:50%;top:auto;bottom:2%;transform:translateX(-50%)}
 @media(min-width:960px){#book::after{left:auto;right:max(0px,calc((100vw - 1400px)/2));top:50%;bottom:auto;transform:translateY(-50%);width:min(52vw,760px);opacity:.42}}
 #bookform{background:rgba(21,23,26,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
+/* ===== motion graphics (only active when JS adds .mo and motion is allowed) ===== */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--red),#ff6a3d);transform-origin:left;transform:scaleX(0);z-index:80;pointer-events:none;box-shadow:0 0 12px rgba(228,32,44,.7)}
+
+/* hero: slow camera push, neon pulse, ember canvas, staged entrance */
+.mo .hero-frame .ph{animation:kb 26s ease-in-out infinite alternate;transform-origin:72% 60%;will-change:transform}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.mo .hero-frame::before{animation:neon 5.5s ease-in-out infinite}
+@keyframes neon{0%,100%{opacity:1}45%{opacity:.82}47%{opacity:1}50%{opacity:.55}52%{opacity:1}70%{opacity:.9}}
+.embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.mo .hero-in .txt>.eyebrow,.mo .hero-in .txt>.lead,.mo .hero-in .txt>.cta{opacity:0;transform:translateY(18px);animation:up .9s var(--ease) forwards}
+.mo .hero-in .txt>.eyebrow{animation-delay:.15s}
+.mo .hero-in .txt>.lead{animation-delay:.95s}
+.mo .hero-in .txt>.cta{animation-delay:1.15s}
+@keyframes up{to{opacity:1;transform:none}}
+.mo .hero-in .eyebrow::before{transform-origin:left;animation:grow 1s var(--ease) .3s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* headings: words rise out of a mask */
+.sp-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em 0 .06em;margin:-.08em 0 -.06em}
+.sp-w>span{display:inline-block;transform:translateY(110%);transition:transform .95s var(--ease);transition-delay:calc(var(--i)*.07s + var(--base,0s))}
+.sp-in .sp-w>span{transform:none}
+
+/* eyebrow dash draws in */
+.mo .eyebrow.mv::before{transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease) .1s}
+.mo .eyebrow.mv.on::before{transform:scaleX(1)}
+
+/* red buttons: light sweep on hover */
+.btn-red{position:relative;overflow:hidden;isolation:isolate}
+.btn-red::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%)}
+.btn-red:hover::after{transform:translateX(130%);transition:transform .85s var(--ease)}
+.mo .hero .btn-red::after{animation:sweep 5.5s ease-in-out 2.2s infinite}
+@keyframes sweep{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
+
+/* logo strip: logos arrive one after another */
+.mo .makes-track img{opacity:0;transform:translateY(14px) scale(.9);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .3s;transition-delay:calc(var(--i)*.06s)}
+.mo .makes.on .makes-track img{opacity:1;transform:none}
+.mo .makes.on .makes-track img:hover{transform:scale(1.12);transition-delay:0s}
+
+/* slanted result cards: gloss glides across on hover */
+.slant{position:relative}
+.slant::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.prom-cards li:hover .slant::after{transform:translateX(120%);transition:transform 1s var(--ease)}
+
+/* parallax targets use the standalone translate property so they never fight other transforms */
+[data-par]{will-change:translate}
+
+@media(prefers-reduced-motion:reduce){.progress,.embers{display:none}}
 </style>
 </head>
 <body>
@@ -847,6 +895,96 @@ $('#yr').textContent=new Date().getFullYear();
     requestAnimationFrame(step)};
   const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);o.unobserve(e.target)}}),{threshold:.6});
   els.forEach(el=>{text(el,0);o.observe(el)});
+})();
+
+/* motion graphics: scroll progress, word reveals, parallax, hero embers */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.documentElement.classList.add('mo');
+
+  /* scroll progress bar */
+  const bar=document.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+
+  /* split headings into masked words */
+  const split=h=>{
+    let n=0;
+    const walk=node=>{
+      [...node.childNodes].forEach(c=>{
+        if(c.nodeType===3){
+          const frag=document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(t=>{
+            if(!t)return;
+            if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(' '));return}
+            const w=document.createElement('span');w.className='sp-w';
+            const i=document.createElement('span');i.textContent=t;i.style.setProperty('--i',n++);
+            w.appendChild(i);frag.appendChild(w);
+          });
+          c.replaceWith(frag);
+        }else if(c.nodeType===1&&c.tagName!=='BR'&&c.tagName!=='SVG'){walk(c)}
+      });
+    };
+    walk(h);
+  };
+  const heads=$$('main h1, main h2, #book h2');
+  heads.forEach(split);
+  /* hero headline plays on load, after the first frame */
+  const h1=$('.hero h1');
+  if(h1){h1.style.setProperty('--base','.25s');requestAnimationFrame(()=>requestAnimationFrame(()=>h1.classList.add('sp-in')))}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('sp-in','on');io.unobserve(e.target)}
+  }),{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+  heads.filter(h=>h!==h1).forEach(h=>io.observe(h));
+  $$('.eyebrow').filter(e=>!e.closest('.hero')).forEach(e=>{e.classList.add('mv');io.observe(e)});
+  const mk=$('.makes');
+  if(mk){$$('img',mk).forEach((im,i)=>im.style.setProperty('--i',i));
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){mk.classList.add('on');o.disconnect()}}),{threshold:.4}).observe(mk)}
+
+  /* parallax: [element, speed] where speed is a fraction of distance from viewport centre */
+  const par=[];
+  const add=(sel,sp)=>$$(sel).forEach(el=>{el.dataset.par=sp;par.push([el,sp])});
+  add('.collage .a',.07);add('.collage .b',-.06);add('.prom-cards .slant img',.05);
+  const heroPh=$('.hero-frame .ph');
+  let ticking=false;
+  const frame=()=>{
+    ticking=false;
+    const y=scrollY,vh=innerHeight;
+    bar.style.transform='scaleX('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-vh))+')';
+    if(heroPh&&y<vh*1.4)heroPh.style.translate='0 '+(y*.16).toFixed(1)+'px';
+    par.forEach(([el,sp])=>{
+      const r=el.getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200)return;
+      el.style.translate='0 '+(((r.top+r.height/2)-vh/2)*sp*-1).toFixed(1)+'px';
+    });
+  };
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+  /* hero embers: soft red sparks drifting upward */
+  const hero=$('.hero-frame');
+  if(hero){
+    const cv=document.createElement('canvas');cv.className='embers';cv.setAttribute('aria-hidden','true');hero.appendChild(cv);
+    const cx=cv.getContext('2d');let W=0,H=0,dpr=1,run=true,ps=[];
+    const size=()=>{dpr=Math.min(1.5,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      const n=W<700?20:46;while(ps.length<n)ps.push(spawn(true));ps.length=n};
+    const spawn=init=>({x:Math.random()*W,y:init?Math.random()*H:H+10,r:.6+Math.random()*1.9,v:.25+Math.random()*.75,sw:Math.random()*Math.PI*2,sf:.004+Math.random()*.01,a:.25+Math.random()*.6,hot:Math.random()<.35});
+    const draw=()=>{
+      if(!run)return;
+      cx.clearRect(0,0,W,H);
+      ps.forEach((p,i)=>{
+        p.y-=p.v;p.sw+=p.sf;p.x+=Math.sin(p.sw)*.35;
+        if(p.y<-12||p.x<-12||p.x>W+12){ps[i]=spawn(false);return}
+        const fade=Math.min(1,p.y/(H*.35))*Math.min(1,(H-p.y)/60+.2);
+        cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);
+        cx.fillStyle=(p.hot?'rgba(255,120,70,':'rgba(228,32,44,')+(p.a*fade).toFixed(3)+')';
+        cx.shadowColor='rgba(228,32,44,.9)';cx.shadowBlur=p.r*5;cx.fill();
+      });
+      requestAnimationFrame(draw);
+    };
+    size();addEventListener('resize',size);
+    new IntersectionObserver(es=>es.forEach(e=>{const was=run;run=e.isIntersecting&&!document.hidden;if(run&&!was)draw()})).observe(hero);
+    document.addEventListener('visibilitychange',()=>{const was=run;run=!document.hidden;if(run&&!was)draw()});
+    draw();
+  }
 })();
 
 </script>
