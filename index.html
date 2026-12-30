@@ -154,12 +154,13 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .hero-frame::before{content:"";position:absolute;z-index:1;left:clamp(.9rem,2.6vw,2rem);top:12%;height:34%;width:3px;border-radius:3px;background:#fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),0 0 40px 6px rgba(228,32,44,.35);pointer-events:none}
 .hero-in{position:relative;z-index:2}
 /* makes strip */
-.makes{padding:1.6rem 0 1.8rem;border-block:1px solid var(--line);overflow:hidden}
-.makes-lab{text-align:center;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:1rem}
-.makes-view{max-width:1100px;margin-inline:auto;padding-inline:var(--pad)}
-.makes-track{display:flex;flex-wrap:wrap;justify-content:center;row-gap:.5rem}
-.makes-track span{font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,2.6vw,1.5rem);letter-spacing:.06em;text-transform:uppercase;color:#6c6f76;white-space:nowrap;padding-inline:clamp(.8rem,2vw,1.5rem);position:relative;transition:color .3s}
-.makes-track span:hover{color:var(--tx)}
+.makes{padding:clamp(1.6rem,3.5vw,2.4rem) var(--pad);border-block:1px solid var(--line)}
+.makes-track{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;max-width:1400px;margin-inline:auto}
+.makes-track img{height:clamp(30px,3.6vw,46px);width:auto;flex:none;filter:invert(1);opacity:.5;transition:opacity .3s}
+.makes-track img:hover{opacity:1}
+.makes-track img[src*=bentley],.makes-track img[src*=astonmartin],.makes-track img[src*=mclaren]{height:clamp(46px,5.6vw,70px);margin-block:-10px}
+@media(max-width:1099px){.makes-track img:nth-child(n+9){display:none}}
+@media(max-width:699px){.makes-track img:nth-child(n+6){display:none}}
 /* nav call button */
 .nav-r .btn.call{display:none;gap:.55rem}
 .nav-r .btn.call svg{width:15px;height:15px}
@@ -450,7 +451,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     </div>
   </div>
 </section>
-<section class="makes" aria-label="Makes we detail"><div class="makes-lab">We detail every make</div><div class="makes-view"><div class="makes-track"><span>Lamborghini</span><span>Mercedes-Benz</span><span>BMW</span><span>Aston Martin</span><span>Bentley</span><span>Rolls-Royce</span><span>Maserati</span><span>Porsche</span><span>Ferrari</span><span>Tesla</span><span>Ducati</span><span>Harley-Davidson</span></div></div></section>
+<section class="makes" aria-label="Makes we detail"><div class="makes-track"><img src="images/makes/lamborghini.svg" alt="Lamborghini" loading="lazy"><img src="images/makes/mercedes.svg" alt="Mercedes-Benz" loading="lazy"><img src="images/makes/bmw.svg" alt="BMW" loading="lazy"><img src="images/makes/porsche.svg" alt="Porsche" loading="lazy"><img src="images/makes/ferrari.svg" alt="Ferrari" loading="lazy"><img src="images/makes/bentley.svg" alt="Bentley" loading="lazy"><img src="images/makes/astonmartin.svg" alt="Aston Martin" loading="lazy"><img src="images/makes/rollsroyce.svg" alt="Rolls-Royce" loading="lazy"><img src="images/makes/maserati.svg" alt="Maserati" loading="lazy"><img src="images/makes/tesla.svg" alt="Tesla" loading="lazy"><img src="images/makes/mclaren.svg" alt="McLaren" loading="lazy"><img src="images/makes/ducati.svg" alt="Ducati" loading="lazy"></div></section>
 <section id="story" aria-labelledby="t-story">
   <div class="wrap">
     <div class="story-grid">
@@ -657,7 +658,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     </div>
   </div>
 </footer>
-<dialog id="legal"><h3 id="lg-t"></h3><p>This is a concept website, so there is no real policy here. A live business would publish its full legal text on this page.</p><button class="btn btn-red" type="button" id="lg-x">Close</button></dialog>
+<dialog id="legal"><h3 id="lg-t"></h3><p>This is a concept website, so there is no real policy here. A live business would publish its full legal text on this page.</p><p>Car and motorcycle brand names and logos shown on this sample site belong to their respective owners. They are used for illustration only and do not imply any partnership or endorsement.</p><button class="btn btn-red" type="button" id="lg-x">Close</button></dialog>
 <script src="vendor/leaflet.js"></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
