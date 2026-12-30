@@ -146,8 +146,9 @@ body.lock{overflow:hidden}
 body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:959px){.hero-in{padding-top:11rem}}
 
-.hero-frame .ph>img{object-position:86% 50%}
-@media(min-width:960px){.hero-frame .ph>img{object-position:50% 50%}}
+.hero-frame .ph>img{object-position:94% 50%}
+.hero-frame .ph{background:#000}
+@media(min-width:960px){.hero-frame .ph>img{object-position:50% 50%;transform:translateX(3%)}}
 
 /* hero restyle: red headline, neon light bars */
 .hero h1{max-width:12ch}
@@ -171,9 +172,6 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .drawer .dcta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 .drawer .dcta .btn{margin-top:0}
 
-/* hero logo feature */
-.hero-logo{position:absolute;top:clamp(.6rem,2vw,1.4rem);right:clamp(.6rem,2.4vw,2rem);width:clamp(140px,18vw,270px);z-index:2;pointer-events:none;mix-blend-mode:screen}
-.hero-logo img{display:block;width:100%;height:auto}
 
 /* mega menu: group tile + every service in that group */
 .mcol{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -188,6 +186,15 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .nav .btn,.nav-r .btn{white-space:nowrap}
 .nav-r{flex:none}
 @media(min-width:1180px) and (max-width:1279px){.nav-r .btn.call{display:none}}
+
+/* mega menu tiles without description */
+.mcol .tile{min-height:92px}
+/* drawer: grouped service list */
+.drawer .sub .g{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);font-weight:700;margin:1.1rem 0 .1rem 1rem}
+.drawer .sub .g:first-child{margin-top:.8rem}
+.drawer .sub a{margin:.1rem 0;padding:.45rem 0 .45rem 1rem;font-size:1rem}
+.drawer .sub a:first-child,.drawer .sub a:last-child{margin-top:.1rem;margin-bottom:.1rem}
+.drawer .sub>div{padding-bottom:.6rem}
 /* story */
 .story-grid{display:grid;gap:3rem}
 .story-txt p{color:#c9c7c2;max-width:34rem;margin-top:1.3rem}
@@ -427,7 +434,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <li><a href="#story" data-spy="story">About</a></li>
       <li id="mm">
         <button type="button" aria-expanded="false" aria-controls="mega" data-spy="services">Services <svg class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button>
-        <div class="mega" id="mega"><div class="mega-in"><div class="mcol"><a class="tile" href="#services" data-filter="car"><div><span class="from">From AED 80</span><b>Car</b><span class="d">Wash, exterior detail and paint correction</span></div></a><ul><li><a href="#svc-express-wash" data-filter="car">Express Wash &amp; Dry</a></li><li><a href="#svc-full-exterior" data-filter="car">Full Exterior Detail</a></li><li><a href="#svc-paint-correction" data-filter="car">Paint Correction</a></li><li><a href="#svc-wheel-caliper" data-filter="car">Wheel &amp; Caliper Detail</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="bike"><div><span class="from">From AED 90</span><b>Bike</b><span class="d">Full bike wash, polish and chain care</span></div></a><ul><li><a href="#svc-bike-wash" data-filter="bike">Bike Wash &amp; Chain Care</a></li><li><a href="#svc-bike-full" data-filter="bike">Bike Full Detail</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="protection"><div><span class="from">From AED 900</span><b>Ceramic</b><span class="d">Ceramic coating and paint protection film</span></div></a><ul><li><a href="#svc-ceramic-car" data-filter="protection">Ceramic Coating · Car</a></li><li><a href="#svc-ceramic-bike" data-filter="protection">Ceramic Coating · Bike</a></li><li><a href="#svc-ppf" data-filter="protection">Paint Protection Film</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="interior"><div><span class="from">From AED 220</span><b>Interior</b><span class="d">Deep clean, leather care and odour removal</span></div></a><ul><li><a href="#svc-interior-deep" data-filter="interior">Interior Deep Clean</a></li><li><a href="#svc-leather-care" data-filter="interior">Leather Care &amp; Ceramic</a></li></ul></div></div></div>
+        <div class="mega" id="mega"><div class="mega-in"><div class="mcol"><a class="tile" href="#services" data-filter="car"><div><span class="from">From AED 80</span><b>Car</b></div></a><ul><li><a href="#svc-express-wash" data-filter="car">Express Wash &amp; Dry</a></li><li><a href="#svc-full-exterior" data-filter="car">Full Exterior Detail</a></li><li><a href="#svc-paint-correction" data-filter="car">Paint Correction</a></li><li><a href="#svc-wheel-caliper" data-filter="car">Wheel &amp; Caliper Detail</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="bike"><div><span class="from">From AED 90</span><b>Bike</b></div></a><ul><li><a href="#svc-bike-wash" data-filter="bike">Bike Wash &amp; Chain Care</a></li><li><a href="#svc-bike-full" data-filter="bike">Bike Full Detail</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="protection"><div><span class="from">From AED 900</span><b>Ceramic</b></div></a><ul><li><a href="#svc-ceramic-car" data-filter="protection">Ceramic Coating · Car</a></li><li><a href="#svc-ceramic-bike" data-filter="protection">Ceramic Coating · Bike</a></li><li><a href="#svc-ppf" data-filter="protection">Paint Protection Film</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="interior"><div><span class="from">From AED 220</span><b>Interior</b></div></a><ul><li><a href="#svc-interior-deep" data-filter="interior">Interior Deep Clean</a></li><li><a href="#svc-leather-care" data-filter="interior">Leather Care &amp; Ceramic</a></li></ul></div></div></div>
       </li>
       <li><a href="#packages" data-spy="packages">Packages</a></li>
       <li><a href="#results" data-spy="results">Results</a></li>
@@ -446,10 +453,21 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
   <a class="dl" href="#story" style="--i:0">About</a>
   <button class="dl" type="button" aria-expanded="false" aria-controls="dsub" style="--i:1">Services <span class="pl">+</span></button>
   <div class="sub" id="dsub"><div>
-    <a href="#services" data-filter="car">Car detailing</a>
-    <a href="#services" data-filter="bike">Bike detailing</a>
-    <a href="#services" data-filter="protection">Ceramic coating</a>
-    <a href="#services" data-filter="interior">Interior care</a>
+    <span class="g">Car</span>
+    <a href="#svc-express-wash" data-filter="car">Express Wash &amp; Dry</a>
+    <a href="#svc-full-exterior" data-filter="car">Full Exterior Detail</a>
+    <a href="#svc-paint-correction" data-filter="car">Paint Correction</a>
+    <a href="#svc-wheel-caliper" data-filter="car">Wheel &amp; Caliper Detail</a>
+    <span class="g">Bike</span>
+    <a href="#svc-bike-wash" data-filter="bike">Bike Wash &amp; Chain Care</a>
+    <a href="#svc-bike-full" data-filter="bike">Bike Full Detail</a>
+    <span class="g">Ceramic</span>
+    <a href="#svc-ceramic-car" data-filter="protection">Ceramic Coating · Car</a>
+    <a href="#svc-ceramic-bike" data-filter="protection">Ceramic Coating · Bike</a>
+    <a href="#svc-ppf" data-filter="protection">Paint Protection Film</a>
+    <span class="g">Interior</span>
+    <a href="#svc-interior-deep" data-filter="interior">Interior Deep Clean</a>
+    <a href="#svc-leather-care" data-filter="interior">Leather Care &amp; Ceramic</a>
   </div></div>
   <a class="dl" href="#packages" style="--i:2">Packages</a>
   <a class="dl" href="#results" style="--i:3">Results</a>
@@ -462,7 +480,6 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 <section class="hero" aria-label="Welcome">
   <div class="hero-frame">
     <div class="ph"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-hero" width="100%" height="100%"/></svg><img src="images/hero.jpg" alt="A glossy red sports car with white stripes in a dark detailing studio" onerror="this.remove()"></div>
-    <div class="hero-logo" aria-hidden="false"><img src="images/logo.jpg" alt="Twin Dragons logo: two red dragons and a sports car in a shield" width="826" height="826" onerror="this.remove()"></div>
     <div class="hero-in">
       <div class="txt">
         <div class="eyebrow label">Car / bike detailing · Dubai</div>
@@ -704,7 +721,7 @@ mm.addEventListener('mouseleave',()=>mmSet(false));
 $$('.tile,.mcol li a',mm).forEach(t=>t.addEventListener('click',()=>mmSet(false)));
 
 /* mobile drawer */
-const dsub=$('#dsub'),dbtn=$('.dl',drawer);
+const dsub=$('#dsub'),dbtn=$('button.dl',drawer);
 function openDrawer(){if(scrollY<sbar.offsetHeight)scrollTo({top:sbar.offsetHeight,behavior:'instant'});drawer.classList.add('open');burger.setAttribute('aria-expanded',true);burger.setAttribute('aria-label','Close menu');document.body.classList.add('lock')}
 function closeDrawer(){drawer.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.setAttribute('aria-label','Open menu');document.body.classList.remove('lock')}
 burger.addEventListener('click',()=>drawer.classList.contains('open')?closeDrawer():openDrawer());
