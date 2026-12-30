@@ -134,11 +134,11 @@ section{padding-block:clamp(4.5rem,10vw,8rem)}
 body.lock{overflow:hidden}
 
 /* hero */
-.hero{padding:.75rem max(var(--pad),calc((100vw - 1400px)/2 + var(--pad))) var(--pad);min-height:calc(100svh - var(--bar) - var(--nav));display:flex}
-.hero-frame{position:relative;flex:1;border-radius:var(--r);overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:1px solid var(--line)}
+.hero{padding:0;min-height:calc(100svh - var(--bar) - var(--nav));display:flex}
+.hero-frame{position:relative;flex:1;border-radius:0;overflow:hidden;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:0}
 .hero-frame>.ph{position:absolute;inset:0;z-index:-2}
 .hero-frame::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,8,9,.92) 0%,rgba(7,8,9,.55) 42%,rgba(7,8,9,.05) 75%),linear-gradient(90deg,rgba(7,8,9,.6),transparent 60%)}
-.hero-in{padding:clamp(1.4rem,4vw,3.5rem);display:grid;gap:1.6rem}
+.hero-in{padding:clamp(1.4rem,4vw,3.5rem) max(var(--pad),calc((100vw - 1400px)/2 + var(--pad)));display:grid;gap:1.6rem}
 .hero-in .txt{display:grid;gap:1.6rem;justify-items:start}
 .hero h1{max-width:12ch}
 .hero .lead{color:#c9c7c2;max-width:30rem}
@@ -154,10 +154,9 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .hero h1{max-width:12ch}
 .hero h1 em{color:var(--red);text-shadow:0 0 38px rgba(228,32,44,.45)}
 .hero-frame::after{background:linear-gradient(0deg,rgba(7,8,9,.94) 0%,rgba(40,6,9,.55) 40%,rgba(7,8,9,0) 72%),linear-gradient(90deg,rgba(7,8,9,.82),rgba(7,8,9,.25) 55%,transparent 80%)}
-.hero-frame::before{content:"";position:absolute;z-index:1;left:clamp(.9rem,2.6vw,2rem);top:12%;height:34%;width:3px;border-radius:3px;background:#fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),0 0 40px 6px rgba(228,32,44,.35);pointer-events:none}
+.hero-frame::before{content:"";position:absolute;z-index:1;left:max(.4rem,calc((100vw - 1400px)/2 + .9rem));top:12%;height:34%;width:3px;border-radius:3px;background:#fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),0 0 40px 6px rgba(228,32,44,.35);pointer-events:none}
 .hero-in{position:relative;z-index:2}
 /* makes strip: a separator band between hero and About */
-.hero{padding-bottom:.9rem}
 .makes{background:#0e1013;padding:clamp(1rem,2vw,1.4rem) max(var(--pad),calc((100vw - 1400px)/2 + var(--pad)))}
 .makes-track{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .makes-track img{height:clamp(22px,2.5vw,34px);width:auto;max-width:clamp(40px,4.6vw,64px);object-fit:contain;flex:none;transition:transform .3s}
