@@ -9,6 +9,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Twin Dragons | Car &amp; bike detailing, Dubai (sample website)">
+<meta property="og:description" content="Concept website for a fictional car and bike detailing studio in Dubai. Ignite the finish.">
+<meta property="og:url" content="https://twin-dragons-detailing.vercel.app/">
+<meta property="og:image" content="https://twin-dragons-detailing.vercel.app/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://twin-dragons-detailing.vercel.app/images/og.jpg">
 <title>Twin Dragons — Car &amp; Bike Detailing, Dubai</title>
 <meta name="description" content="Twin Dragons is a car and bike detailing studio in Dubai: paint correction, ceramic coating, interior care and full bike detailing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,14 +143,7 @@ body.lock{overflow:hidden}
 .hero h1{max-width:12ch}
 .hero .lead{color:#c9c7c2;max-width:30rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
-.spin{display:none;position:absolute;top:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);width:96px;height:96px;z-index:2}
-.spin svg{width:100%;height:100%;animation:rot 22s linear infinite}
-.spin text{font-family:var(--sans);font-size:11.5px;letter-spacing:3.2px;font-weight:700;fill:var(--tx);text-transform:uppercase}
-.spin .hub{position:absolute;inset:0;display:grid;place-items:center}
-.spin .hub svg{width:34px;height:34px;animation:none}
-@keyframes rot{to{transform:rotate(360deg)}}
 body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:none}
-@media(min-width:700px){.spin{display:block}}
 @media(max-width:959px){.hero-in{padding-top:11rem}}
 
 .hero-frame .ph>img{object-position:86% 50%}
@@ -168,6 +170,24 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 @media(min-width:1180px){.nav-r .btn.call{display:inline-flex}}
 .drawer .dcta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 .drawer .dcta .btn{margin-top:0}
+
+/* hero logo feature */
+.hero-logo{position:absolute;top:clamp(.6rem,2vw,1.4rem);right:clamp(.6rem,2.4vw,2rem);width:clamp(140px,18vw,270px);z-index:2;pointer-events:none;mix-blend-mode:screen}
+.hero-logo img{display:block;width:100%;height:auto}
+
+/* mega menu: group tile + every service in that group */
+.mcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mcol .tile{min-height:116px}
+.mcol ul{list-style:none;margin:0;padding:.35rem .3rem .2rem}
+.mcol li a{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;border-radius:8px;font-size:.88rem;color:#d3d1cc;line-height:1.25;transition:background .25s,color .25s}
+.mcol li a::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);opacity:.55;transition:opacity .25s,transform .25s}
+.mcol li a:hover,.mcol li a:focus-visible{background:var(--sf2);color:#fff}
+.mcol li a:hover::before{opacity:1;transform:scale(1.25)}
+.row{scroll-margin-top:calc(var(--nav) + 1.2rem)}
+/* navbar buttons stay on one line */
+.nav .btn,.nav-r .btn{white-space:nowrap}
+.nav-r{flex:none}
+@media(min-width:1180px) and (max-width:1279px){.nav-r .btn.call{display:none}}
 /* story */
 .story-grid{display:grid;gap:3rem}
 .story-txt p{color:#c9c7c2;max-width:34rem;margin-top:1.3rem}
@@ -369,6 +389,15 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 
 #book{position:relative;isolation:isolate}
 #book::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,12,14,.9),rgba(11,12,14,.72) 50%,rgba(11,12,14,.94)),url(images/neon.jpg) center/cover no-repeat}
+
+/* footer logo */
+.f-logo{display:block;width:clamp(170px,22vw,240px);margin:-.8rem 0 0 -.6rem}
+.f-logo img{width:100%;height:auto;mix-blend-mode:screen}
+.f-about p{margin-top:.4rem}
+/* logo watermark behind the booking form */
+#book::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:url(images/logo.jpg) center/contain no-repeat;mix-blend-mode:screen;opacity:.32;width:min(125vw,620px);aspect-ratio:1;left:50%;top:auto;bottom:2%;transform:translateX(-50%)}
+@media(min-width:960px){#book::after{left:auto;right:max(0px,calc((100vw - 1400px)/2));top:50%;bottom:auto;transform:translateY(-50%);width:min(52vw,760px);opacity:.42}}
+#bookform{background:rgba(21,23,26,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 </style>
 </head>
 <body>
@@ -398,12 +427,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <li><a href="#story" data-spy="story">About</a></li>
       <li id="mm">
         <button type="button" aria-expanded="false" aria-controls="mega" data-spy="services">Services <svg class="car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button>
-        <div class="mega" id="mega"><div class="mega-in">
-          <a class="tile" href="#services" data-filter="car"><div><span class="from">From AED 80</span><b>Car</b><span class="d">Wash, exterior detail and paint correction</span></div></a>
-          <a class="tile" href="#services" data-filter="bike"><div><span class="from">From AED 90</span><b>Bike</b><span class="d">Full bike wash, polish and chain care</span></div></a>
-          <a class="tile" href="#services" data-filter="protection"><div><span class="from">From AED 900</span><b>Ceramic</b><span class="d">Ceramic coating and paint protection film</span></div></a>
-          <a class="tile" href="#services" data-filter="interior"><div><span class="from">From AED 220</span><b>Interior</b><span class="d">Deep clean, leather care and odour removal</span></div></a>
-        </div></div>
+        <div class="mega" id="mega"><div class="mega-in"><div class="mcol"><a class="tile" href="#services" data-filter="car"><div><span class="from">From AED 80</span><b>Car</b><span class="d">Wash, exterior detail and paint correction</span></div></a><ul><li><a href="#svc-express-wash" data-filter="car">Express Wash &amp; Dry</a></li><li><a href="#svc-full-exterior" data-filter="car">Full Exterior Detail</a></li><li><a href="#svc-paint-correction" data-filter="car">Paint Correction</a></li><li><a href="#svc-wheel-caliper" data-filter="car">Wheel &amp; Caliper Detail</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="bike"><div><span class="from">From AED 90</span><b>Bike</b><span class="d">Full bike wash, polish and chain care</span></div></a><ul><li><a href="#svc-bike-wash" data-filter="bike">Bike Wash &amp; Chain Care</a></li><li><a href="#svc-bike-full" data-filter="bike">Bike Full Detail</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="protection"><div><span class="from">From AED 900</span><b>Ceramic</b><span class="d">Ceramic coating and paint protection film</span></div></a><ul><li><a href="#svc-ceramic-car" data-filter="protection">Ceramic Coating · Car</a></li><li><a href="#svc-ceramic-bike" data-filter="protection">Ceramic Coating · Bike</a></li><li><a href="#svc-ppf" data-filter="protection">Paint Protection Film</a></li></ul></div><div class="mcol"><a class="tile" href="#services" data-filter="interior"><div><span class="from">From AED 220</span><b>Interior</b><span class="d">Deep clean, leather care and odour removal</span></div></a><ul><li><a href="#svc-interior-deep" data-filter="interior">Interior Deep Clean</a></li><li><a href="#svc-leather-care" data-filter="interior">Leather Care &amp; Ceramic</a></li></ul></div></div></div>
       </li>
       <li><a href="#packages" data-spy="packages">Packages</a></li>
       <li><a href="#results" data-spy="results">Results</a></li>
@@ -438,10 +462,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 <section class="hero" aria-label="Welcome">
   <div class="hero-frame">
     <div class="ph"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-hero" width="100%" height="100%"/></svg><img src="images/hero.jpg" alt="A glossy red sports car with white stripes in a dark detailing studio" onerror="this.remove()"></div>
-    <div class="spin" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ" textLength="238" lengthAdjust="spacing">Car · Bike · Ceramic · Care · </textPath></text></svg>
-      <div class="hub"><svg viewBox="0 0 64 64"><use href="#mark"/></svg></div>
-    </div>
+    <div class="hero-logo" aria-hidden="false"><img src="images/logo.jpg" alt="Twin Dragons logo: two red dragons and a sports car in a shield" width="826" height="826" onerror="this.remove()"></div>
     <div class="hero-in">
       <div class="txt">
         <div class="eyebrow label">Car / bike detailing · Dubai</div>
@@ -505,17 +526,17 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     </div>
     <div class="sizes reveal"><b>Prices are by vehicle size:</b><span class="chip">Sedan</span><span class="chip">SUV</span><span class="chip">Bike</span><span>Larger SUVs, 7-seaters, vans and big-capacity bikes are quoted on inspection.</span></div>
     <div class="svc reveal" id="svc" role="tabpanel">
-      <article class="row" data-cat="car"><div><h3>Express Wash &amp; Dry</h3><p>Foam pre-wash, hand wash, wheel clean, tyre dressing and a streak-free dry.</p></div><div class="dur">45 min</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>80</b></div><div class="pc"><small>SUV</small><b><i>AED</i>100</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="car"><div><h3>Full Exterior Detail</h3><p>Decontamination wash, clay bar, iron fallout removal, one-step polish and a six-month sealant.</p></div><div class="dur">4 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>360</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="car"><div><h3>Paint Correction</h3><p>Multi-stage machine polish to remove swirls, scratches and oxidation. Depth-checked, paint-safe.</p></div><div class="dur">1–2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>650</b></div><div class="pc"><small>SUV</small><b><i>AED</i>850</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="car"><div><h3>Wheel &amp; Caliper Detail</h3><p>Wheels off, barrels cleaned, brake dust removed, calipers coated and wheels sealed.</p></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>150</b></div><div class="pc"><small>SUV</small><b><i>AED</i>180</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="bike"><div><h3>Bike Wash &amp; Chain Care</h3><p>Gentle wash, degrease, chain clean and lube, tyre and plastics dressing.</p></div><div class="dur">1 hr</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>90</b></div></div></article>
-      <article class="row" data-cat="bike"><div><h3>Bike Full Detail</h3><p>Tank and fairing polish, metal and exhaust restoration, engine bay clean and sealant.</p></div><div class="dur">3 hrs</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>350</b></div></div></article>
-      <article class="row" data-cat="protection"><div><h3>Ceramic Coating · Car</h3><p>Paint correction plus a 5-year ceramic coating. Up to 9 years with our reapplication plan.</p></div><div class="dur">2–3 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>1,800</b></div><div class="pc"><small>SUV</small><b><i>AED</i>2,300</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="protection bike"><div><h3>Ceramic Coating · Bike</h3><p>Tank, fairings, wheels and exhaust coated against heat, fuel stains and fine scratches.</p></div><div class="dur">1 day</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>900</b></div></div></article>
-      <article class="row" data-cat="protection car"><div><h3>Paint Protection Film</h3><p>Self-healing PPF on the front end: bumper, bonnet, wings and mirrors. Stops stone chips.</p></div><div class="dur">2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>2,600</b></div><div class="pc"><small>SUV</small><b><i>AED</i>3,200</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="interior"><div><h3>Interior Deep Clean</h3><p>Vacuum, steam clean, carpet and seat extraction, dashboard and vent detailing.</p></div><div class="dur">3 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>350</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" data-cat="interior"><div><h3>Leather Care &amp; Ceramic</h3><p>Deep clean, condition and a ceramic leather coat that resists stains and sun fade.</p></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>220</b></div><div class="pc"><small>SUV</small><b><i>AED</i>280</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-express-wash" data-cat="car"><div><h3>Express Wash &amp; Dry</h3><p>Foam pre-wash, hand wash, wheel clean, tyre dressing and a streak-free dry.</p></div><div class="dur">45 min</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>80</b></div><div class="pc"><small>SUV</small><b><i>AED</i>100</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-full-exterior" data-cat="car"><div><h3>Full Exterior Detail</h3><p>Decontamination wash, clay bar, iron fallout removal, one-step polish and a six-month sealant.</p></div><div class="dur">4 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>360</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-paint-correction" data-cat="car"><div><h3>Paint Correction</h3><p>Multi-stage machine polish to remove swirls, scratches and oxidation. Depth-checked, paint-safe.</p></div><div class="dur">1–2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>650</b></div><div class="pc"><small>SUV</small><b><i>AED</i>850</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-wheel-caliper" data-cat="car"><div><h3>Wheel &amp; Caliper Detail</h3><p>Wheels off, barrels cleaned, brake dust removed, calipers coated and wheels sealed.</p></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>150</b></div><div class="pc"><small>SUV</small><b><i>AED</i>180</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-bike-wash" data-cat="bike"><div><h3>Bike Wash &amp; Chain Care</h3><p>Gentle wash, degrease, chain clean and lube, tyre and plastics dressing.</p></div><div class="dur">1 hr</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>90</b></div></div></article>
+      <article class="row" id="svc-bike-full" data-cat="bike"><div><h3>Bike Full Detail</h3><p>Tank and fairing polish, metal and exhaust restoration, engine bay clean and sealant.</p></div><div class="dur">3 hrs</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>350</b></div></div></article>
+      <article class="row" id="svc-ceramic-car" data-cat="protection"><div><h3>Ceramic Coating · Car</h3><p>Paint correction plus a 5-year ceramic coating. Up to 9 years with our reapplication plan.</p></div><div class="dur">2–3 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>1,800</b></div><div class="pc"><small>SUV</small><b><i>AED</i>2,300</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-ceramic-bike" data-cat="protection bike"><div><h3>Ceramic Coating · Bike</h3><p>Tank, fairings, wheels and exhaust coated against heat, fuel stains and fine scratches.</p></div><div class="dur">1 day</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>900</b></div></div></article>
+      <article class="row" id="svc-ppf" data-cat="protection car"><div><h3>Paint Protection Film</h3><p>Self-healing PPF on the front end: bumper, bonnet, wings and mirrors. Stops stone chips.</p></div><div class="dur">2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>2,600</b></div><div class="pc"><small>SUV</small><b><i>AED</i>3,200</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-interior-deep" data-cat="interior"><div><h3>Interior Deep Clean</h3><p>Vacuum, steam clean, carpet and seat extraction, dashboard and vent detailing.</p></div><div class="dur">3 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>350</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-leather-care" data-cat="interior"><div><h3>Leather Care &amp; Ceramic</h3><p>Deep clean, condition and a ceramic leather coat that resists stains and sun fade.</p></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>220</b></div><div class="pc"><small>SUV</small><b><i>AED</i>280</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
     </div>
     <div class="svc-foot reveal"><p>Not sure what your vehicle needs? Book a free 15-minute inspection and we'll recommend the right service.</p><a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a></div>
   </div>
@@ -648,8 +669,8 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 <footer>
   <div class="wrap">
     <div class="f-grid">
-      <div class="f-about"><a class="logo" href="#top" aria-label="Twin Dragons — back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>Twin Dragons</b><small>Ignite the finish</small></span></a><p>Car and bike detailing, paint correction and ceramic protection across Dubai.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="#story">Our story</a></li><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#results">Results</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book a slot</a></li></ul></div>
+      <div class="f-about"><a class="f-logo" href="#top" aria-label="Twin Dragons — back to top"><img src="images/logo.jpg" alt="Twin Dragons logo" width="826" height="826" loading="lazy" onerror="this.remove()"></a><p>Car and bike detailing, paint correction and ceramic protection across Dubai.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#story">About</a></li><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#results">Results</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book a slot</a></li></ul></div>
       <div><h4>Services</h4><ul><li><a href="#services" data-filter="car">Car detailing</a></li><li><a href="#services" data-filter="bike">Bike detailing</a></li><li><a href="#services" data-filter="protection">Ceramic coating</a></li><li><a href="#services" data-filter="interior">Interior care</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+971501234500">050 123 4500</a></li><li><a href="mailto:hello@twindragons.example">hello@twindragons.example</a></li><li><a href="#visit">Al Quoz · Jumeirah · Marina</a></li><li><button type="button" data-legal="Privacy policy">Privacy policy</button></li><li><button type="button" data-legal="Terms of service">Terms of service</button></li><li><button type="button" data-legal="Cancellation policy">Cancellation policy</button></li></ul></div>
     </div>
@@ -680,7 +701,7 @@ mmb.addEventListener('click',e=>{e.stopPropagation();mmSet(!mm.classList.contain
 document.addEventListener('click',e=>{if(!mm.contains(e.target))mmSet(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){mmSet(false);closeDrawer()}});
 mm.addEventListener('mouseleave',()=>mmSet(false));
-$$('.tile',mm).forEach(t=>t.addEventListener('click',()=>mmSet(false)));
+$$('.tile,.mcol li a',mm).forEach(t=>t.addEventListener('click',()=>mmSet(false)));
 
 /* mobile drawer */
 const dsub=$('#dsub'),dbtn=$('.dl',drawer);
