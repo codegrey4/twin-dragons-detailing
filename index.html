@@ -49,8 +49,8 @@ button{cursor:pointer;border:0;background:none}
 .eyebrow::before{content:"";width:2rem;height:2px;background:currentColor}
 h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.012em}
 /* one heading size for h1 and every h2 */
-:root{--h:clamp(3.2rem,15vw,4.6rem)}
-@media(min-width:960px){:root{--h:clamp(4.6rem,7vw,7rem)}}
+:root{--h:clamp(2.2rem,9.5vw,2.9rem)}
+@media(min-width:960px){:root{--h:clamp(2.8rem,4vw,3.9rem)}}
 h1,h2{font-size:var(--h);line-height:.9}
 h1 em,h2 em{font-style:normal;color:var(--red)}
 .lead{font-size:1.05rem;color:var(--mu);max-width:36rem}
@@ -256,6 +256,37 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .prom-cards p b{display:block;color:var(--tx);font-family:var(--disp);font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.15rem}
 @media(min-width:760px){.prom-cards{grid-template-columns:repeat(3,1fr);gap:2rem}}
 @media(min-width:1100px){.prom-grid{grid-template-columns:1.1fr 2fr;align-items:end;gap:3rem}}
+
+/* about: bigger collage, photo steps */
+.story-grid{gap:2.4rem}
+@media(min-width:960px){.story-grid{grid-template-columns:1fr 1.15fr;gap:4rem}}
+.collage{max-width:42rem}
+.story-txt h2{max-width:14ch}
+.vsteps{display:grid;gap:1rem;margin-top:clamp(2.5rem,6vw,4rem)}
+@media(min-width:760px){.vsteps{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
+.vstep{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line);background:#15171a}
+.vstep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.vstep:hover img{transform:scale(1.06)}
+.vstep::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,9,.92) 0%,rgba(7,8,9,.35) 45%,transparent 70%)}
+.vstep .cap{position:absolute;left:1.3rem;right:1.3rem;bottom:1.1rem;z-index:1;display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:baseline}
+.vstep .cap i{font-style:normal;font-family:var(--disp);font-weight:800;font-size:1.3rem;color:var(--red2);grid-row:1}
+.vstep .cap h3{font-size:1.9rem;line-height:1}
+.vstep .cap p{grid-column:2;color:#c9c7c2;font-size:.92rem;margin-top:.2rem}
+
+/* services: photo tiles */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
+@media(min-width:860px){.cats{grid-template-columns:repeat(4,1fr);gap:1.1rem}}
+.cat{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:2px solid transparent;background:#15171a;text-align:left;padding:0;cursor:pointer;transition:border-color .3s,transform .4s var(--ease)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .4s;filter:brightness(.78)}
+.cat:hover img{transform:scale(1.06);filter:brightness(.95)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,9,.9) 0%,rgba(7,8,9,.1) 55%,transparent 80%)}
+.cat .cap{position:absolute;left:1.1rem;right:1.1rem;bottom:1rem;z-index:1;display:block}
+.cat .cap small{display:block;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);font-weight:700}
+.cat .cap b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1;text-transform:uppercase;letter-spacing:.03em;margin-top:.25rem}
+.cat[aria-selected=true]{border-color:var(--red)}
+.cat[aria-selected=true] img{filter:brightness(1)}
+.cat:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.sizes-note{font-size:.82rem;color:var(--mu);margin:0 0 1.2rem}
 /* packages */
 .pk-grid{display:grid;gap:1rem}
 .pk{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:1.1rem;transition:transform .45s var(--ease),border-color .3s}
@@ -300,6 +331,46 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .ba figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-size:.9rem;color:var(--mu)}
 .ba figcaption b{color:var(--tx);font-family:var(--disp);font-size:1.4rem;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
 .hint{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mu);margin-top:2rem;text-align:center}
+
+/* packages: photo header */
+.pk{padding-top:0;overflow:hidden}
+.pk-img{margin:0 -1.6rem;aspect-ratio:16/9;overflow:hidden;position:relative}
+.pk-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.pk:hover .pk-img img{transform:scale(1.06)}
+.pk-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--sf),transparent 55%)}
+.pk.hot .pk-img::after{background:linear-gradient(0deg,#1d1214,transparent 55%)}
+.pk .tg{margin-top:-.3rem}
+.pk h3{font-size:2.3rem}
+.pk .pr{font-size:2.1rem}
+.offer b{font-size:2.4rem}
+
+/* results: one large slider with thumbnails */
+.ba-grid{display:block}
+.ba-grid .ba{max-width:1100px;margin-inline:auto}
+.ba-grid .ba[hidden]{display:none}
+.ba-box{aspect-ratio:4/3}
+@media(min-width:760px){.ba-box{aspect-ratio:16/9;border-radius:26px}}
+.ba-thumbs{display:flex;justify-content:center;gap:.7rem;margin:0 auto 1.4rem;flex-wrap:wrap}
+.ba-thumbs button{position:relative;width:clamp(76px,18vw,120px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.6;transition:opacity .3s,border-color .3s}
+.ba-thumbs button[aria-pressed=true]{border-color:var(--red);opacity:1}
+.ba-thumbs button:hover{opacity:1}
+.ba-thumbs img{width:100%;height:100%;object-fit:cover}
+.ba-thumbs span{position:absolute;inset:auto 0 0 0;padding:.3rem;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;background:linear-gradient(0deg,rgba(7,8,9,.9),transparent);text-align:center}
+
+/* gallery mosaic */
+#gallery{padding-block:clamp(2rem,5vw,3.5rem) clamp(3rem,7vw,6rem)}
+.gal{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(130px,30vw,200px);gap:.6rem}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#15171a}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+@media(min-width:860px){
+  .gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:.8rem}
+  .gal figure:nth-child(1){grid-column:1/3;grid-row:1/3}
+  .gal figure:nth-child(4){grid-column:3/5}
+  .gal figure:nth-child(5){grid-column:1/3}
+  .gal figure:nth-child(6){grid-column:3/5}
+}
 /* reviews */
 .rv-stage{position:relative;--gap:1rem;--pv:1}
 @media(min-width:700px){.rv-stage{--pv:2}}
@@ -336,7 +407,7 @@ body.lock .nav{background:#0d0f11;backdrop-filter:none;-webkit-backdrop-filter:n
 .fld>span,.fld legend{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mu)}
 fieldset.fld{border:0;min-width:0}
 .inp,.fld select,.fld input[type=date]{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.85rem 1rem;color:var(--tx);transition:border-color .25s;color-scheme:dark}
-.in:focus,.fld select:focus,.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--red)}
+.inp:focus,.fld select:focus,.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--red)}
 textarea.inp{resize:vertical;min-height:90px}
 .seg{display:flex;gap:.5rem;flex-wrap:wrap}
 .seg label{flex:1;min-width:84px;cursor:pointer}
@@ -404,6 +475,10 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
 #book::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:url(images/logo.jpg) center/contain no-repeat;mix-blend-mode:screen;opacity:.32;width:min(125vw,620px);aspect-ratio:1;left:50%;top:auto;bottom:2%;transform:translateX(-50%)}
 @media(min-width:960px){#book::after{left:auto;right:max(0px,calc((100vw - 1400px)/2));top:50%;bottom:auto;transform:translateY(-50%);width:min(52vw,760px);opacity:.42}}
 #bookform{background:rgba(21,23,26,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
+/* reviews on a photo */
+#reviews{position:relative;isolation:isolate}
+#reviews::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,12,14,.94),rgba(11,12,14,.78) 50%,rgba(11,12,14,.95)),url(images/neon.jpg) center/cover no-repeat}
 </style>
 </head>
 <body>
@@ -483,7 +558,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <div class="txt">
         <div class="eyebrow label">Car / bike detailing · Dubai</div>
         <h1>Car &amp; bike detailing, <em>done properly.</em></h1>
-        <p class="lead">Paint correction, ceramic coating and full interior care for cars and motorcycles, finished by hand in three Dubai studios.</p>
+        <p class="lead">Paint correction, ceramic coating and interior care for cars and bikes.</p>
         <div class="cta"><a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a><a class="btn btn-line" href="#services">See services &amp; prices</a></div>
       </div>
     </div>
@@ -496,8 +571,7 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
       <div class="story-txt reveal">
         <div class="eyebrow label">About us</div>
         <h2 id="t-story">Built in an Al Quoz <em>garage.</em></h2>
-        <p>Twin Dragons started in 2016 with one polisher, two friends and a shared obsession: one rode bikes, the other restored cars. Neither could find a detailer who treated a motorcycle tank with the same care as a supercar bonnet.</p>
-        <p>Today we run three studios across Dubai. Every vehicle gets a proper inspection, paint-safe methods and honest advice, whether you need a weekend refresh or a nine-year ceramic finish.</p>
+        <p>Founded in 2016 in an Al Quoz garage. Now three studios across Dubai, one standard: nothing leaves until it is right.</p>
         <div class="facts"><div><b data-count="4200" data-suf="+">4,200+</b><small>Cars &amp; bikes detailed</small></div><div><b data-count="9" data-suf=" yr">9 yr</b><small>Coating warranty</small></div><div><b data-count="3">3</b><small>Dubai studios</small></div><div><b data-count="4.9" data-dec="1" data-suf="★">4.9★</b><small>Average rating</small></div></div>
       </div>
       <div class="collage reveal" style="--d:.1s">
@@ -506,10 +580,10 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
         <span class="tag">Car + bike under one roof</span>
       </div>
     </div>
-    <div class="steps">
-      <div class="step reveal"><i>01</i><div><h3>Inspect</h3><p>Every vehicle is checked under studio lights and paint-depth readings, so you know exactly what it needs before we start.</p></div></div>
-      <div class="step reveal" style="--d:.08s"><i>02</i><div><h3>Correct</h3><p>Decontamination, machine polishing and careful hand work remove swirls, water marks and years of brake dust.</p></div></div>
-      <div class="step reveal" style="--d:.16s"><i>03</i><div><h3>Protect</h3><p>Wax, sealant or ceramic coating locks the finish in and makes it easy to keep clean in Dubai's heat and dust.</p></div></div>
+    <div class="vsteps">
+      <article class="vstep reveal"><img src="images/step-inspect.jpg" alt="Inspecting black paint under a bright LED light" loading="lazy" onerror="this.remove()"><div class="cap"><i>01</i><h3>Inspect</h3><p>Paint checked under studio light.</p></div></article>
+      <article class="vstep reveal" style="--d:.08s"><img src="images/step-correct.jpg" alt="Machine polisher removing swirls from black paint" loading="lazy" onerror="this.remove()"><div class="cap"><i>02</i><h3>Correct</h3><p>Swirls and scratches polished out.</p></div></article>
+      <article class="vstep reveal" style="--d:.16s"><img src="images/step-protect.jpg" alt="Applying ceramic coating to a car bonnet" loading="lazy" onerror="this.remove()"><div class="cap"><i>03</i><h3>Protect</h3><p>Sealed against Dubai sun and dust.</p></div></article>
     </div>
   </div>
 </section>
@@ -531,48 +605,47 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="eyebrow label">Services &amp; prices</div><h2 id="t-services">The <em>menu.</em></h2></div>
-      <p class="lead">Honest "from" prices in AED. The final quote depends on your vehicle's size and condition, and we confirm it before any work starts.</p>
+      <p class="lead">Pick a category. "From" prices in AED.</p>
     </div>
-    <div class="tabs reveal" role="tablist" aria-label="Filter services">
-      <button class="tab" role="tab" aria-selected="true" data-tab="all">All</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="car">Car</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="bike">Bike</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="protection">Protection</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="interior">Interior</button>
+    <div class="cats reveal" role="tablist" aria-label="Service categories">
+      <button class="cat" type="button" role="tab" aria-selected="true" data-tab="car"><img src="images/svc-car.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="cap"><small>From AED 80</small><b>Car</b></span></button>
+      <button class="cat" type="button" role="tab" aria-selected="false" data-tab="bike"><img src="images/svc-bike.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="cap"><small>From AED 90</small><b>Bike</b></span></button>
+      <button class="cat" type="button" role="tab" aria-selected="false" data-tab="protection"><img src="images/svc-ceramic.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="cap"><small>From AED 900</small><b>Ceramic</b></span></button>
+      <button class="cat" type="button" role="tab" aria-selected="false" data-tab="interior"><img src="images/svc-interior.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="cap"><small>From AED 220</small><b>Interior</b></span></button>
     </div>
-    <div class="sizes reveal"><b>Prices are by vehicle size:</b><span class="chip">Sedan</span><span class="chip">SUV</span><span class="chip">Bike</span><span>Larger SUVs, 7-seaters, vans and big-capacity bikes are quoted on inspection.</span></div>
+    <p class="sizes-note reveal">Prices by size: sedan, SUV or bike. Larger vehicles are quoted on inspection.</p>
     <div class="svc reveal" id="svc" role="tabpanel">
-      <article class="row" id="svc-express-wash" data-cat="car"><div><h3>Express Wash &amp; Dry</h3><p>Foam pre-wash, hand wash, wheel clean, tyre dressing and a streak-free dry.</p></div><div class="dur">45 min</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>80</b></div><div class="pc"><small>SUV</small><b><i>AED</i>100</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-full-exterior" data-cat="car"><div><h3>Full Exterior Detail</h3><p>Decontamination wash, clay bar, iron fallout removal, one-step polish and a six-month sealant.</p></div><div class="dur">4 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>360</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-paint-correction" data-cat="car"><div><h3>Paint Correction</h3><p>Multi-stage machine polish to remove swirls, scratches and oxidation. Depth-checked, paint-safe.</p></div><div class="dur">1–2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>650</b></div><div class="pc"><small>SUV</small><b><i>AED</i>850</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-wheel-caliper" data-cat="car"><div><h3>Wheel &amp; Caliper Detail</h3><p>Wheels off, barrels cleaned, brake dust removed, calipers coated and wheels sealed.</p></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>150</b></div><div class="pc"><small>SUV</small><b><i>AED</i>180</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-bike-wash" data-cat="bike"><div><h3>Bike Wash &amp; Chain Care</h3><p>Gentle wash, degrease, chain clean and lube, tyre and plastics dressing.</p></div><div class="dur">1 hr</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>90</b></div></div></article>
-      <article class="row" id="svc-bike-full" data-cat="bike"><div><h3>Bike Full Detail</h3><p>Tank and fairing polish, metal and exhaust restoration, engine bay clean and sealant.</p></div><div class="dur">3 hrs</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>350</b></div></div></article>
-      <article class="row" id="svc-ceramic-car" data-cat="protection"><div><h3>Ceramic Coating · Car</h3><p>Paint correction plus a 5-year ceramic coating. Up to 9 years with our reapplication plan.</p></div><div class="dur">2–3 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>1,800</b></div><div class="pc"><small>SUV</small><b><i>AED</i>2,300</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-ceramic-bike" data-cat="protection bike"><div><h3>Ceramic Coating · Bike</h3><p>Tank, fairings, wheels and exhaust coated against heat, fuel stains and fine scratches.</p></div><div class="dur">1 day</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>900</b></div></div></article>
-      <article class="row" id="svc-ppf" data-cat="protection car"><div><h3>Paint Protection Film</h3><p>Self-healing PPF on the front end: bumper, bonnet, wings and mirrors. Stops stone chips.</p></div><div class="dur">2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>2,600</b></div><div class="pc"><small>SUV</small><b><i>AED</i>3,200</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-interior-deep" data-cat="interior"><div><h3>Interior Deep Clean</h3><p>Vacuum, steam clean, carpet and seat extraction, dashboard and vent detailing.</p></div><div class="dur">3 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>350</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
-      <article class="row" id="svc-leather-care" data-cat="interior"><div><h3>Leather Care &amp; Ceramic</h3><p>Deep clean, condition and a ceramic leather coat that resists stains and sun fade.</p></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>220</b></div><div class="pc"><small>SUV</small><b><i>AED</i>280</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-express-wash" data-cat="car"><div><h3>Express Wash &amp; Dry</h3></div><div class="dur">45 min</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>80</b></div><div class="pc"><small>SUV</small><b><i>AED</i>100</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-full-exterior" data-cat="car"><div><h3>Full Exterior Detail</h3></div><div class="dur">4 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>360</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-paint-correction" data-cat="car"><div><h3>Paint Correction</h3></div><div class="dur">1–2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>650</b></div><div class="pc"><small>SUV</small><b><i>AED</i>850</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-wheel-caliper" data-cat="car"><div><h3>Wheel &amp; Caliper Detail</h3></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>150</b></div><div class="pc"><small>SUV</small><b><i>AED</i>180</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-bike-wash" data-cat="bike"><div><h3>Bike Wash &amp; Chain Care</h3></div><div class="dur">1 hr</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>90</b></div></div></article>
+      <article class="row" id="svc-bike-full" data-cat="bike"><div><h3>Bike Full Detail</h3></div><div class="dur">3 hrs</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>350</b></div></div></article>
+      <article class="row" id="svc-ceramic-car" data-cat="protection"><div><h3>Ceramic Coating · Car</h3></div><div class="dur">2–3 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>1,800</b></div><div class="pc"><small>SUV</small><b><i>AED</i>2,300</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-ceramic-bike" data-cat="protection bike"><div><h3>Ceramic Coating · Bike</h3></div><div class="dur">1 day</div><div class="prices"><div class="pc na"><small>Sedan</small><b>—</b></div><div class="pc na"><small>SUV</small><b>—</b></div><div class="pc"><small>Bike</small><b><i>AED</i>900</b></div></div></article>
+      <article class="row" id="svc-ppf" data-cat="protection car"><div><h3>Paint Protection Film</h3></div><div class="dur">2 days</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>2,600</b></div><div class="pc"><small>SUV</small><b><i>AED</i>3,200</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-interior-deep" data-cat="interior"><div><h3>Interior Deep Clean</h3></div><div class="dur">3 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>280</b></div><div class="pc"><small>SUV</small><b><i>AED</i>350</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
+      <article class="row" id="svc-leather-care" data-cat="interior"><div><h3>Leather Care &amp; Ceramic</h3></div><div class="dur">2 hrs</div><div class="prices"><div class="pc"><small>Sedan</small><b><i>AED</i>220</b></div><div class="pc"><small>SUV</small><b><i>AED</i>280</b></div><div class="pc na"><small>Bike</small><b>—</b></div></div></article>
     </div>
-    <div class="svc-foot reveal"><p>Not sure what your vehicle needs? Book a free 15-minute inspection and we'll recommend the right service.</p><a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a></div>
+    <div class="svc-foot reveal"><p>Not sure? Book a free 15-minute inspection.</p><a class="btn btn-red" href="#book">Book a slot <span class="arr">→</span></a></div>
   </div>
 </section>
 <section id="packages" aria-labelledby="t-pkg">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="eyebrow label">Packages &amp; offers</div><h2 id="t-pkg">Bundle <em>&amp; save.</em></h2></div>
-      <p class="lead">Our most-booked combinations, priced below buying each service on its own. "From" prices by vehicle size.</p>
+      <p class="lead">Our most-booked combinations.</p>
     </div>
     <div class="pk-grid">
-      <article class="pk reveal"><div class="tg"><span class="kind">Car</span></div><h3>Refresh</h3><div class="pr"><i>AED</i>380<small>from · sedan &nbsp;|&nbsp; SUV AED 460</small></div><ul><li>Hand wash, clay bar and iron removal</li><li>Wheel and tyre detail</li><li>Interior vacuum and wipe-down</li><li>3-month paint sealant</li></ul><a class="btn btn-line" href="#book" data-pick="Refresh package (car)">Book this</a></article>
-      <article class="pk hot reveal" style="--d:.07s"><div class="tg"><span class="kind">Car</span><span class="ribbon">Most booked</span></div><h3>Studio</h3><div class="pr"><i>AED</i>1,200<small>from · sedan &nbsp;|&nbsp; SUV AED 1,450</small></div><ul><li>Full exterior detail</li><li>One-stage paint enhancement</li><li>Interior deep clean and leather care</li><li>12-month sealant, headlight polish</li></ul><a class="btn btn-red" href="#book" data-pick="Studio package (car)">Book this</a></article>
-      <article class="pk reveal" style="--d:.14s"><div class="tg"><span class="kind">Car</span></div><h3>Showroom</h3><div class="pr"><i>AED</i>2,400<small>from · sedan &nbsp;|&nbsp; SUV AED 2,900</small></div><ul><li>Two-stage paint correction</li><li>5-year ceramic coating, up to 9 with reapplication</li><li>Wheels and calipers coated</li><li>Leather and interior ceramic</li></ul><a class="btn btn-line" href="#book" data-pick="Showroom package (car)">Book this</a></article>
-      <article class="pk reveal" style="--d:.21s"><div class="tg"><span class="kind">Bike</span></div><h3>Rider</h3><div class="pr"><i>AED</i>450<small>from · bike, by engine size</small></div><ul><li>Full bike wash and chain service</li><li>Tank and fairing polish</li><li>Exhaust and metal restoration</li><li>6-month sealant on paint and plastics</li></ul><a class="btn btn-line" href="#book" data-pick="Rider package (bike)">Book this</a></article>
+      <article class="pk reveal"><div class="pk-img"><img src="images/g6.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="tg"><span class="kind">Car</span></div><h3>Refresh</h3><div class="pr"><i>AED</i>380<small>from · sedan &nbsp;|&nbsp; SUV AED 460</small></div><ul><li>Hand wash, clay bar and iron removal</li><li>Wheel and tyre detail</li><li>Interior vacuum and wipe-down</li></ul><a class="btn btn-line" href="#book" data-pick="Refresh package (car)">Book this</a></article>
+      <article class="pk hot reveal" style="--d:.07s"><div class="pk-img"><img src="images/g1.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="tg"><span class="kind">Car</span><span class="ribbon">Most booked</span></div><h3>Studio</h3><div class="pr"><i>AED</i>1,200<small>from · sedan &nbsp;|&nbsp; SUV AED 1,450</small></div><ul><li>Full exterior detail</li><li>One-stage paint enhancement</li><li>Interior deep clean and leather care</li></ul><a class="btn btn-red" href="#book" data-pick="Studio package (car)">Book this</a></article>
+      <article class="pk reveal" style="--d:.14s"><div class="pk-img"><img src="images/svc-car.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="tg"><span class="kind">Car</span></div><h3>Showroom</h3><div class="pr"><i>AED</i>2,400<small>from · sedan &nbsp;|&nbsp; SUV AED 2,900</small></div><ul><li>Two-stage paint correction</li><li>5-year ceramic coating, up to 9 with reapplication</li><li>Wheels and calipers coated</li></ul><a class="btn btn-line" href="#book" data-pick="Showroom package (car)">Book this</a></article>
+      <article class="pk reveal" style="--d:.21s"><div class="pk-img"><img src="images/g4.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="tg"><span class="kind">Bike</span></div><h3>Rider</h3><div class="pr"><i>AED</i>450<small>from · bike, by engine size</small></div><ul><li>Full bike wash and chain service</li><li>Tank and fairing polish</li><li>Exhaust and metal restoration</li></ul><a class="btn btn-line" href="#book" data-pick="Rider package (bike)">Book this</a></article>
     </div>
     <div class="offers">
-      <div class="offer reveal"><b>−15%</b><div><h3>Weekday mornings</h3><p>Any service booked Monday to Thursday, 8:00–11:00 am, at any studio.</p></div></div>
-      <div class="offer reveal" style="--d:.08s"><b>−10%</b><div><h3>Car + bike, same day</h3><p>Bring both to the same studio and get 10% off the second vehicle's service.</p></div></div>
-      <div class="offer reveal" style="--d:.16s"><b>100</b><div><h3>AED 100 referral</h3><p>Send a friend our way. You both get AED 100 off your next detail.</p></div></div>
+      <div class="offer reveal"><b>−15%</b><div><h3>Weekday mornings</h3></div></div>
+      <div class="offer reveal" style="--d:.08s"><b>−10%</b><div><h3>Car + bike, same day</h3></div></div>
+      <div class="offer reveal" style="--d:.16s"><b>100</b><div><h3>AED 100 referral</h3></div></div>
     </div>
     <p class="fine">Offers can't be combined. Concept pricing for demonstration only.</p>
   </div>
@@ -582,13 +655,32 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="eyebrow label">Results</div><h2 id="t-res">Before <em>/ after.</em></h2></div>
-      <p class="lead">Same angle, same light, no filters. Drag the slider (or use the arrow keys) to compare.</p>
+      <p class="lead">Drag to compare.</p>
+    </div>
+    <div class="ba-thumbs reveal" role="group" aria-label="Choose a result">
+      <button type="button" aria-pressed="true" data-ba-pick="0"><img src="images/ba-1-after.jpg" alt="" loading="lazy"><span>Paint</span></button>
+      <button type="button" aria-pressed="false" data-ba-pick="1"><img src="images/ba-2-after.jpg" alt="" loading="lazy"><span>Wheels</span></button>
+      <button type="button" aria-pressed="false" data-ba-pick="2"><img src="images/ba-3-after.jpg" alt="" loading="lazy"><span>Seats</span></button>
+      <button type="button" aria-pressed="false" data-ba-pick="3"><img src="images/ba-4-after.jpg" alt="" loading="lazy"><span>Bike</span></button>
     </div>
     <div class="ba-grid">
-      <figure class="ba reveal"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba1-after" width="100%" height="100%"/></svg><img src="images/ba-1-after.jpg" alt="Paint after correction: deep, mirror-like gloss" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba1-before" width="100%" height="100%"/></svg><img src="images/ba-1-before.jpg" alt="Paint before correction: swirl marks and haze" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: paint correction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Paint correction</b><span>Black SUV door · 1 day</span></figcaption></figure>
-      <figure class="ba reveal" style="--d:.08s"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba2-after" width="100%" height="100%"/></svg><img src="images/ba-2-after.jpg" alt="Wheel after detailing: clean, bright rim with red caliper" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba2-before" width="100%" height="100%"/></svg><img src="images/ba-2-before.jpg" alt="Wheel before detailing: caked with brake dust" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: wheel detail" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Wheel &amp; caliper</b><span>Alloy wheel · 2 hrs</span></figcaption></figure>
-      <figure class="ba reveal"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba3-after" width="100%" height="100%"/></svg><img src="images/ba-3-after.jpg" alt="Leather seat after cleaning: even, rich finish" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba3-before" width="100%" height="100%"/></svg><img src="images/ba-3-before.jpg" alt="Leather seat before cleaning: stained and dull" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: interior leather" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Interior deep clean</b><span>Leather seat · 3 hrs</span></figcaption></figure>
-      <figure class="ba reveal" style="--d:.08s"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba4-after" width="100%" height="100%"/></svg><img src="images/ba-4-after.jpg" alt="Motorcycle tank after polish and ceramic coating" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba4-before" width="100%" height="100%"/></svg><img src="images/ba-4-before.jpg" alt="Motorcycle tank before: water spots and dull paint" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: bike tank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Bike full detail</b><span>Sport bike tank · 1 day</span></figcaption></figure>
+      <figure class="ba reveal"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba1-after" width="100%" height="100%"/></svg><img src="images/ba-1-after.jpg" alt="Paint after correction: deep, mirror-like gloss" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba1-before" width="100%" height="100%"/></svg><img src="images/ba-1-before.jpg" alt="Paint before correction: swirl marks and haze" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: paint correction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Paint correction</b></figcaption></figure>
+      <figure class="ba reveal" style="--d:.08s"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba2-after" width="100%" height="100%"/></svg><img src="images/ba-2-after.jpg" alt="Wheel after detailing: clean, bright rim with red caliper" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba2-before" width="100%" height="100%"/></svg><img src="images/ba-2-before.jpg" alt="Wheel before detailing: caked with brake dust" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: wheel detail" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Wheel &amp; caliper</b></figcaption></figure>
+      <figure class="ba reveal"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba3-after" width="100%" height="100%"/></svg><img src="images/ba-3-after.jpg" alt="Leather seat after cleaning: even, rich finish" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba3-before" width="100%" height="100%"/></svg><img src="images/ba-3-before.jpg" alt="Leather seat before cleaning: stained and dull" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: interior leather" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Interior deep clean</b></figcaption></figure>
+      <figure class="ba reveal" style="--d:.08s"><div class="ba-box" data-ba><div class="ph af"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba4-after" width="100%" height="100%"/></svg><img src="images/ba-4-after.jpg" alt="Motorcycle tank after polish and ceramic coating" onerror="this.remove()" loading="lazy" draggable="false"></div><div class="ph bf"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-ba4-before" width="100%" height="100%"/></svg><img src="images/ba-4-before.jpg" alt="Motorcycle tank before: water spots and dull paint" onerror="this.remove()" loading="lazy" draggable="false"></div><span class="bt l">Before</span><span class="bt r">After</span><button class="bh" type="button" role="slider" aria-label="Compare before and after: bike tank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button></div><figcaption><b>Bike full detail</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" aria-label="Gallery">
+  <div class="wrap">
+    <div class="gal">
+      <figure class="reveal"><img src="images/g1.jpg" alt="A white sports car with a flawless finish" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="reveal" style="--d:.05s"><img src="images/g2.jpg" alt="Rear of a red sports car on a wet floor" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="reveal" style="--d:.1s"><img src="images/g3.jpg" alt="A black SUV with long clean reflections" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="reveal" style="--d:.05s"><img src="images/g4.jpg" alt="A red and black sport motorcycle" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="reveal"><img src="images/g5.jpg" alt="A black alloy wheel with a red caliper" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="reveal" style="--d:.08s"><img src="images/g6.jpg" alt="A grey sports saloon under red neon light" loading="lazy" onerror="this.remove()"></figure>
     </div>
   </div>
 </section>
@@ -596,17 +688,17 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="eyebrow label">Reviews</div><h2 id="t-rev">Seen <em>&amp; shined.</em></h2></div>
-      <p class="lead">What owners say after picking up their car or bike. Sample reviews, written for this concept.</p>
+      <p class="lead">Sample reviews, written for this concept.</p>
     </div>
     <div class="rv-stage reveal" id="rvstage">
       <div class="rv-view" id="rvview" tabindex="0" aria-label="Customer reviews" aria-roledescription="carousel">
         <div class="rv-track" id="rvtrack">
-          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"My black Patrol had years of swirls from automatic washes. After the two-stage correction it looks better than the day I bought it. Honest about what the ceramic would and wouldn't do."</blockquote><div class="who"><div class="av">OK</div><div><b>Omar K.</b><small>Nissan Patrol · Al Quoz studio</small></div></div></article>
-          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Finally someone who treats a motorcycle like a proper project. Tank, exhaust and wheels came back like new, and the chain was spotless."</blockquote><div class="who"><div class="av">PS</div><div><b>Priya S.</b><small>Triumph Street Triple · Marina studio</small></div></div></article>
-          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Booked the Studio package for the family SUV. The interior had been through two summers of kids and snacks. You'd never know. Easy to book, on time, fair price."</blockquote><div class="who"><div class="av">HA</div><div><b>Hamdan A.</b><small>Toyota Land Cruiser · Jumeirah studio</small></div></div></article>
-          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Six months after the ceramic coating and the water still beads off like it's day one. Washing takes me twenty minutes now."</blockquote><div class="who"><div class="av">EV</div><div><b>Elena V.</b><small>BMW M3 · Al Quoz studio</small></div></div></article>
-          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"They sent photos at every stage and showed me the paint-depth readings before touching anything. That kind of transparency is rare."</blockquote><div class="who"><div class="av">RM</div><div><b>Rashid M.</b><small>Porsche 911 · Jumeirah studio</small></div></div></article>
-          <article class="rev"><div class="stars" aria-label="4.5 out of 5 stars">★★★★★</div><blockquote>"Did the car and my bike on the same day and got the discount. Both came out spotless. Will be back before the summer."</blockquote><div class="who"><div class="av">DT</div><div><b>Daniel T.</b><small>Audi Q5 &amp; Ducati Monster · Marina studio</small></div></div></article>
+          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Years of swirls gone. It looks better than the day I bought it."</blockquote><div class="who"><div class="av">OK</div><div><b>Omar K.</b><small>Nissan Patrol · Al Quoz studio</small></div></div></article>
+          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Finally someone who treats a bike like a proper project. Came back like new."</blockquote><div class="who"><div class="av">PS</div><div><b>Priya S.</b><small>Triumph Street Triple · Marina studio</small></div></div></article>
+          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Two summers of kids and snacks, and you'd never know. On time, fair price."</blockquote><div class="who"><div class="av">HA</div><div><b>Hamdan A.</b><small>Toyota Land Cruiser · Jumeirah studio</small></div></div></article>
+          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Six months on, water still beads off like day one."</blockquote><div class="who"><div class="av">EV</div><div><b>Elena V.</b><small>BMW M3 · Al Quoz studio</small></div></div></article>
+          <article class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Photos at every stage and paint-depth readings first. Rare transparency."</blockquote><div class="who"><div class="av">RM</div><div><b>Rashid M.</b><small>Porsche 911 · Jumeirah studio</small></div></div></article>
+          <article class="rev"><div class="stars" aria-label="4.5 out of 5 stars">★★★★★</div><blockquote>"Car and bike on the same day, both spotless. Will be back."</blockquote><div class="who"><div class="av">DT</div><div><b>Daniel T.</b><small>Audi Q5 &amp; Ducati Monster · Marina studio</small></div></div></article>
         </div>
       </div>
       <div class="rv-ctl"><div class="dots" id="rvdots" aria-hidden="true"></div><div class="arrows"><button class="rv-prev" type="button" aria-label="Previous review">←</button><button class="rv-next" type="button" aria-label="Next review">→</button></div></div>
@@ -619,8 +711,8 @@ dialog p{color:var(--mu);margin-bottom:1.4rem}
     <div class="book-txt reveal">
       <div class="eyebrow label">Book a slot</div>
       <h2 id="t-book">Reserve <em>your day.</em></h2>
-      <p class="lead">Tell us about your car or bike and when suits you. We will confirm your slot and a firm price by phone.</p>
-      <ul class="perks"><li>Free 15-minute inspection with every booking</li><li>Pickup and drop-off within 5 km of any studio</li><li>Quote confirmed before any work begins</li><li>Pay after you've checked the finish</li></ul>
+      <p class="lead">Tell us about your vehicle and we will confirm your slot.</p>
+      <ul class="perks"><li>Free 15-minute inspection with every booking</li><li>Quote confirmed before any work begins</li><li>Pay after you've checked the finish</li></ul>
     </div>
     <form class="form reveal" id="bookform" style="--d:.1s" novalidate>
       <div class="f2">
@@ -735,11 +827,12 @@ Object.keys(spyMap).forEach(id=>{const s=document.getElementById(id);if(s)spy.ob
 
 /* services filter */
 (()=>{
-  const tabs=$$('.tab'),rows=$$('#svc .row');
+  const tabs=$$('.cat'),rows=$$('#svc .row');
   const setTab=k=>{tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===k));rows.forEach(r=>r.hidden=!(k==='all'||r.dataset.cat.split(' ').includes(k)))};
   tabs.forEach(t=>t.addEventListener('click',()=>setTab(t.dataset.tab)));
   $$('[data-filter]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.filter)));
   window.setTab=setTab;
+  setTab('car');
 })();
 
 /* before / after sliders */
@@ -758,6 +851,15 @@ $$('[data-ba]').forEach(box=>{
   const nudge=new IntersectionObserver(es=>{if(es[0].isIntersecting){nudge.disconnect();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let t=0;const id=setInterval(()=>{t+=.09;set(50+Math.sin(t*Math.PI)*14);if(t>=2){clearInterval(id);set(50)}},16)}},{threshold:.6});
   nudge.observe(box);
 });
+
+/* results: one big slider, switch with thumbnails */
+(()=>{
+  const figs=$$('.ba-grid .ba'),btns=$$('[data-ba-pick]');
+  if(!figs.length||!btns.length)return;
+  const show=i=>{figs.forEach((f,n)=>f.hidden=n!==i);btns.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
+  btns.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.baPick)));
+  show(0);
+})();
 
 /* reviews carousel */
 (()=>{

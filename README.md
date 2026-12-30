@@ -17,11 +17,12 @@ https://twin-dragons-detailing.vercel.app/
 
 * Responsive design for desktop and phone
 * Bold, dark "garage studio" look with one red accent
-* Full-screen hero with a rounded photo frame
+* Full-screen, full-bleed hero
 * Mega-menu navigation with a Services dropdown
-* Services menu with car, bike, protection and interior filters, priced in AED by vehicle size
+* Photo-led services: four big category tiles (car, bike, ceramic, interior) that open the price list, priced in AED by vehicle size
+* Photo gallery of finished cars and bikes, and image cards for the inspect, correct and protect steps
 * Packages and special offers
-* Before/after sliders (drag, touch or keyboard)
+* One large before/after slider with thumbnails (drag, touch or keyboard)
 * Auto-sliding reviews carousel with arrows and swipe
 * Booking form that emails the request
 * Count-up statistics that animate on scroll
